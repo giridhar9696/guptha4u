@@ -1,0 +1,123 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - status: Opening Gupta…
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Gupta Art and Stationery, home" [ref=e5] [cursor=pointer]:
+        - /url: /shop
+        - generic [ref=e6]:
+          - text: Gupta
+          - generic [ref=e7]: Art and Stationery
+      - navigation "Store departments" [ref=e8]:
+        - link "Art Store" [ref=e9] [cursor=pointer]:
+          - /url: /shop
+        - link "Stationery" [ref=e10] [cursor=pointer]:
+          - /url: /shop/stationery
+        - link "Kalam" [ref=e11] [cursor=pointer]:
+          - /url: /shop/kalam
+      - search [ref=e12]:
+        - generic [ref=e13]: Search Kalam
+        - combobox "Search Kalam" [ref=e14] [cursor=pointer]
+        - button "Search" [ref=e15] [cursor=pointer]
+        - status [ref=e18]
+      - generic [ref=e19]:
+        - link "Account" [ref=e20] [cursor=pointer]:
+          - /url: /shop/account
+        - link "Wishlist" [ref=e24] [cursor=pointer]:
+          - /url: /shop/wishlist
+        - link "Cart, 0 items" [ref=e27] [cursor=pointer]:
+          - /url: /shop/cart
+          - generic [ref=e30]: "0"
+    - navigation "Kalam categories" [ref=e32]:
+      - list [ref=e34]:
+        - listitem [ref=e35]:
+          - link "Kalam studio" [ref=e36] [cursor=pointer]:
+            - /url: http://127.0.0.1:8094/shop/kalam
+        - listitem [ref=e37]:
+          - link "Premium Kalams" [ref=e38] [cursor=pointer]:
+            - /url: http://127.0.0.1:8094/shop/kalam/premium-pens
+        - listitem [ref=e39]:
+          - link "Grandfather’s Collection" [ref=e40] [cursor=pointer]:
+            - /url: http://127.0.0.1:8094/shop/kalam/grandfathers-collection
+  - main [ref=e41]:
+    - generic [ref=e42]:
+      - heading "Kalam" [level=1] [ref=e43]
+      - navigation "Kalam collections" [ref=e44]:
+        - link [ref=e45] [cursor=pointer]:
+          - /url: /shop/kalam/premium-pens
+          - generic [ref=e47]:
+            - text: Premium Kalams
+            - generic [aria-hidden] [ref=e48]: ↗
+        - link [ref=e49] [cursor=pointer]:
+          - /url: /shop/kalam/grandfathers-collection
+          - generic [ref=e51]:
+            - text: Grandfather’s Collection
+            - generic [aria-hidden] [ref=e52]: ↗
+    - generic [ref=e53]:
+      - heading "Pen makers" [level=2] [ref=e54]
+      - generic [ref=e55]:
+        - link "LAMY" [ref=e56] [cursor=pointer]:
+          - /url: /shop/kalam/catalogue?q=LAMY
+          - img "LAMY"
+        - link "Penlux" [ref=e57] [cursor=pointer]:
+          - /url: /shop/kalam/catalogue?q=Penlux
+          - img "Penlux"
+        - link "YSTUDIO" [ref=e58] [cursor=pointer]:
+          - /url: /shop/kalam/catalogue?q=YSTUDIO
+          - img "YSTUDIO"
+        - link "Waterman" [ref=e59] [cursor=pointer]:
+          - /url: /shop/kalam/catalogue?q=Waterman
+          - img "Waterman"
+        - link "Pelikan" [ref=e60] [cursor=pointer]:
+          - /url: /shop/kalam/catalogue?q=Pelikan
+          - img "Pelikan"
+        - link "Platinum" [ref=e61] [cursor=pointer]:
+          - /url: /shop/kalam/catalogue?q=Platinum
+          - img "Platinum"
+  - contentinfo [ref=e63]:
+    - generic [ref=e64]:
+      - generic [ref=e65]:
+        - link "Gupta Art and Stationery, home" [ref=e66] [cursor=pointer]:
+          - /url: /shop
+          - generic [ref=e67]:
+            - text: Gupta
+            - generic [ref=e68]: Art and Stationery
+        - paragraph [ref=e69]: Art materials and stationery for your workbench.
+        - link "Follow us on Instagram" [ref=e70] [cursor=pointer]:
+          - /url: https://www.instagram.com/gupta_artstore/
+      - navigation "Footer categories" [ref=e71]:
+        - link "Paints & Mediums" [ref=e72] [cursor=pointer]:
+          - /url: /shop/category/paints
+        - link "Brushes & Painting Tools" [ref=e73] [cursor=pointer]:
+          - /url: /shop/category/brushes
+        - link "Canvas" [ref=e74] [cursor=pointer]:
+          - /url: /shop/category/canvas
+        - link "Easels" [ref=e75] [cursor=pointer]:
+          - /url: /shop/category/easels
+        - link "Drawing & Illustration" [ref=e76] [cursor=pointer]:
+          - /url: /shop/category/drawing
+        - link "Papers & Pads" [ref=e77] [cursor=pointer]:
+          - /url: /shop/category/papers
+        - link "Accessories" [ref=e78] [cursor=pointer]:
+          - /url: /shop/category/accessories
+        - link "Brands" [ref=e79] [cursor=pointer]:
+          - /url: /shop/category/brands
+      - navigation "Store information" [ref=e80]:
+        - link "All materials" [ref=e81] [cursor=pointer]:
+          - /url: /shop/catalogue
+        - link "Stationery" [ref=e82] [cursor=pointer]:
+          - /url: /shop/stationery
+        - link "Kalam" [ref=e83] [cursor=pointer]:
+          - /url: /shop/kalam
+        - link "About this demo" [ref=e84] [cursor=pointer]:
+          - /url: /shop/about
+        - link "Privacy policy" [ref=e85] [cursor=pointer]:
+          - /url: /shop/privacy
+        - link "Refund policy" [ref=e86] [cursor=pointer]:
+          - /url: /shop/refunds
+    - generic [ref=e87]:
+      - generic [ref=e88]: Gupta Art and Stationery
+      - generic [ref=e89]: Demo catalogue
+  - status [ref=e90]

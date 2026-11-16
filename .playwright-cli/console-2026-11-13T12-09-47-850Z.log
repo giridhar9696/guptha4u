@@ -1,0 +1,9 @@
+[    3046ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    3231ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    3393ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    5170ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    5707ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    5777ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    5975ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    7199ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    7866ms] [WARNING] GSAP target .studio-lift, .product-card, .product-image img, .announcement-link .icon, [data-demo-result] not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0

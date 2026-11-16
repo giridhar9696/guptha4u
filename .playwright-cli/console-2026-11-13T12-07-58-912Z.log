@@ -1,0 +1,2 @@
+[    2251ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    2369ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0

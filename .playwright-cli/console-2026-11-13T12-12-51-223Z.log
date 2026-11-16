@@ -1,0 +1,5 @@
+[    2316ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    2540ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    4991ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    5251ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    7173ms] [WARNING] GSAP target .studio-lift, .product-card, .product-image img, .announcement-link .icon, [data-demo-result] not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0

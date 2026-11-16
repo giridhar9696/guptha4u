@@ -1,0 +1,126 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - status: Opening Gupta…
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - text: ⌄ ⌄ ⌄ ⌄ ⌄ ⌄ ⌄ ⌄
+      - link "Gupta Art and Stationery, home" [ref=e5] [cursor=pointer]:
+        - /url: /shop
+        - generic [ref=e6]:
+          - text: Gupta
+          - generic [ref=e7]: Art and Stationery
+      - navigation "Store departments" [ref=e8]:
+        - link "Art Store" [ref=e9] [cursor=pointer]:
+          - /url: /shop
+        - link "Stationery" [ref=e10] [cursor=pointer]:
+          - /url: /shop/stationery
+      - search [ref=e11]:
+        - generic [ref=e12]: Search materials
+        - combobox "Search materials" [ref=e13] [cursor=pointer]
+        - button "Search" [ref=e14] [cursor=pointer]
+        - status [ref=e17]
+      - generic [ref=e18]:
+        - link "Account" [ref=e19] [cursor=pointer]:
+          - /url: /shop/account
+        - link "Wishlist" [ref=e23] [cursor=pointer]:
+          - /url: /shop/wishlist
+        - link "Cart, 0 items" [ref=e26] [cursor=pointer]:
+          - /url: /shop/cart
+          - generic [ref=e29]: "0"
+    - navigation "Shop categories" [ref=e31]:
+      - link "All materials" [ref=e32] [cursor=pointer]:
+        - /url: /shop/catalogue
+      - group [ref=e33]:
+        - generic "Paints & Mediums ⌄" [ref=e34] [cursor=pointer]
+      - group [ref=e35]:
+        - generic "Brushes & Painting Tools ⌄" [ref=e36] [cursor=pointer]
+      - group [ref=e37]:
+        - generic "Canvas ⌄" [ref=e38] [cursor=pointer]
+      - group [ref=e39]:
+        - generic "Easels ⌄" [ref=e40] [cursor=pointer]
+      - group [ref=e41]:
+        - generic "Drawing & Illustration ⌄" [ref=e42] [cursor=pointer]
+      - group [ref=e43]:
+        - generic "Papers & Pads ⌄" [ref=e44] [cursor=pointer]
+      - group [ref=e45]:
+        - generic "Accessories ⌄" [ref=e46] [cursor=pointer]
+      - group [ref=e47]:
+        - generic "Brands ⌄" [ref=e48] [cursor=pointer]
+  - complementary "Store announcement" [ref=e50]:
+    - generic [ref=e51]:
+      - generic [ref=e52]: Store update
+      - generic [ref=e54]:
+        - paragraph [ref=e55]:
+          - text: Save
+          - strong [ref=e56]: 20%
+          - text: or more on selected art supplies.
+        - paragraph [aria-hidden] [ref=e57]:
+          - text: Save
+          - strong [ref=e58]: 20%
+          - text: or more on selected art supplies.
+      - link "View offer" [ref=e59] [cursor=pointer]:
+        - /url: /shop#featured-offers
+  - main [ref=e62]:
+    - generic [ref=e63]:
+      - navigation "Breadcrumb" [ref=e64]:
+        - list [ref=e65]:
+          - listitem [ref=e66]:
+            - link "Home" [ref=e67] [cursor=pointer]:
+              - /url: /shop
+          - listitem [ref=e68]: /Your cart
+      - heading "Your cart" [level=1] [ref=e69]
+      - generic [ref=e72]:
+        - heading "Your cart is empty" [level=2] [ref=e73]
+        - paragraph [ref=e74]: Find the materials you need for your next project.
+        - generic [ref=e75]:
+          - link "Browse art supplies" [ref=e76] [cursor=pointer]:
+            - /url: /shop/catalogue
+          - link "Shop stationery" [ref=e77] [cursor=pointer]:
+            - /url: /shop/stationery
+  - contentinfo [ref=e79]:
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - link "Gupta Art and Stationery, home" [ref=e82] [cursor=pointer]:
+          - /url: /shop
+          - generic [ref=e83]:
+            - text: Gupta
+            - generic [ref=e84]: Art and Stationery
+        - paragraph [ref=e85]: Art materials and stationery for your workbench.
+        - link "Follow us on Instagram" [ref=e86] [cursor=pointer]:
+          - /url: https://www.instagram.com/gupta_artstore/
+      - navigation "Footer categories" [ref=e87]:
+        - link "Paints & Mediums" [ref=e88] [cursor=pointer]:
+          - /url: /shop/category/paints
+        - link "Brushes & Painting Tools" [ref=e89] [cursor=pointer]:
+          - /url: /shop/category/brushes
+        - link "Canvas" [ref=e90] [cursor=pointer]:
+          - /url: /shop/category/canvas
+        - link "Easels" [ref=e91] [cursor=pointer]:
+          - /url: /shop/category/easels
+        - link "Drawing & Illustration" [ref=e92] [cursor=pointer]:
+          - /url: /shop/category/drawing
+        - link "Papers & Pads" [ref=e93] [cursor=pointer]:
+          - /url: /shop/category/papers
+        - link "Accessories" [ref=e94] [cursor=pointer]:
+          - /url: /shop/category/accessories
+        - link "Brands" [ref=e95] [cursor=pointer]:
+          - /url: /shop/category/brands
+      - navigation "Store information" [ref=e96]:
+        - link "All materials" [ref=e97] [cursor=pointer]:
+          - /url: /shop/catalogue
+        - link "Stationery" [ref=e98] [cursor=pointer]:
+          - /url: /shop/stationery
+        - link "Privilege membership" [ref=e99] [cursor=pointer]:
+          - /url: /shop/privilege
+        - link "About this demo" [ref=e100] [cursor=pointer]:
+          - /url: /shop/about
+        - link "Privacy policy" [ref=e101] [cursor=pointer]:
+          - /url: /shop/privacy
+        - link "Refund policy" [ref=e102] [cursor=pointer]:
+          - /url: /shop/refunds
+    - generic [ref=e103]:
+      - generic [ref=e104]: Gupta Art and Stationery
+      - generic [ref=e105]: Demo catalogue
+  - status [ref=e106]

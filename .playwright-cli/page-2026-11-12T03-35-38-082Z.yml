@@ -1,0 +1,270 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - status: Opening Gupta…
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - text: ⌄ ⌄ ⌄ ⌄ ⌄ ⌄ ⌄ ⌄
+      - link "Gupta Art and Stationery, home" [ref=e5] [cursor=pointer]:
+        - /url: /shop
+        - generic [ref=e6]:
+          - text: Gupta
+          - generic [ref=e7]: Art and Stationery
+      - navigation "Store departments" [ref=e8]:
+        - link "Art Store" [ref=e9] [cursor=pointer]:
+          - /url: /shop
+        - link "Stationery" [ref=e10] [cursor=pointer]:
+          - /url: /shop/stationery
+      - search [ref=e11]:
+        - generic [ref=e12]: Search stationery
+        - combobox "Search stationery" [ref=e13] [cursor=pointer]
+        - button "Search" [ref=e14] [cursor=pointer]
+        - status [ref=e17]
+      - generic [ref=e18]:
+        - link "Account" [ref=e19] [cursor=pointer]:
+          - /url: /shop/account
+        - link "Wishlist" [ref=e23] [cursor=pointer]:
+          - /url: /shop/wishlist
+        - link "Cart, 0 items" [ref=e26] [cursor=pointer]:
+          - /url: /shop/cart
+          - generic [ref=e29]: "0"
+    - navigation "Stationery categories" [ref=e31]:
+      - link "All stationery" [ref=e32] [cursor=pointer]:
+        - /url: /shop/stationery/catalogue
+      - group [ref=e33]:
+        - generic "Writing & Marking ⌄" [ref=e34] [cursor=pointer]
+      - group [ref=e35]:
+        - generic "Paper & Planning ⌄" [ref=e36] [cursor=pointer]
+      - group [ref=e37]:
+        - generic "Office Tools ⌄" [ref=e38] [cursor=pointer]
+      - group [ref=e39]:
+        - generic "Files & Desk Organization ⌄" [ref=e40] [cursor=pointer]
+      - group [ref=e41]:
+        - generic "Adhesives & Office Supplies ⌄" [ref=e42] [cursor=pointer]
+      - group [ref=e43]:
+        - generic "School & Geometry ⌄" [ref=e44] [cursor=pointer]
+      - group [ref=e45]:
+        - generic "Premium Pens ⌄" [ref=e46] [cursor=pointer]
+      - group [ref=e47]:
+        - generic "Grandfather’s Collection ⌄" [ref=e48] [cursor=pointer]
+  - complementary "Store announcement" [ref=e50]:
+    - generic [ref=e51]:
+      - generic [ref=e52]: Store update
+      - generic [ref=e54]:
+        - paragraph [ref=e55]:
+          - text: Save
+          - strong [ref=e56]: 20%
+          - text: or more on selected art supplies.
+        - paragraph [aria-hidden] [ref=e57]:
+          - text: Save
+          - strong [ref=e58]: 20%
+          - text: or more on selected art supplies.
+      - link "View offer" [ref=e59] [cursor=pointer]:
+        - /url: /shop#featured-offers
+  - main [ref=e62]:
+    - region "Stationery displays" [ref=e63]:
+      - generic [ref=e67]:
+        - heading "The Art of Writing, Beautifully" [level=1] [ref=e68]
+        - paragraph [ref=e69]: Everyday essentials and pieces worth passing down.
+      - navigation "Stationery categories" [ref=e70]:
+        - link "Writing & Marking" [ref=e71] [cursor=pointer]:
+          - /url: /shop/stationery/writing-marking
+        - link "Paper & Planning" [ref=e73] [cursor=pointer]:
+          - /url: /shop/stationery/paper-planning
+        - link "Office Tools" [ref=e75] [cursor=pointer]:
+          - /url: /shop/stationery/office-tools
+        - link "Files & Desk Organization" [ref=e77] [cursor=pointer]:
+          - /url: /shop/stationery/files-desk-organization
+        - link "Adhesives & Office Supplies" [ref=e79] [cursor=pointer]:
+          - /url: /shop/stationery/adhesives-office-supplies
+        - link "School & Geometry" [ref=e81] [cursor=pointer]:
+          - /url: /shop/stationery/school-geometry
+        - link "Premium Pens" [ref=e83] [cursor=pointer]:
+          - /url: /shop/stationery/premium-pens
+        - link "Grandfather’s Collection" [ref=e85] [cursor=pointer]:
+          - /url: /shop/stationery/grandfathers-collection
+    - generic [ref=e87]:
+      - region [ref=e88]:
+        - generic [ref=e89]:
+          - generic [ref=e90]:
+            - paragraph [ref=e91]: Gupta Privilege
+            - heading "Member prices for your next project" [level=2] [ref=e92]
+            - paragraph [ref=e93]:
+              - text: Get a Privilege card free with a qualifying purchase above
+              - strong [ref=e94]: ₹2,500
+              - text: ", or buy one for"
+              - strong [ref=e95]: ₹200
+              - text: .
+          - link "Explore membership" [ref=e96] [cursor=pointer]:
+            - /url: /shop/privilege
+      - region [ref=e97]:
+        - generic [ref=e98]:
+          - heading "Featured premium pens" [level=2] [ref=e99]
+          - link "View collection" [ref=e100] [cursor=pointer]:
+            - /url: /shop/stationery/premium-pens
+        - generic [ref=e101]:
+          - article [ref=e102]:
+            - link [ref=e103] [cursor=pointer]:
+              - /url: /shop/stationery/product/lamy-dialog-palladium
+              - generic [ref=e104]:
+                - paragraph [ref=e105]: Fountain pens
+                - heading "Lamy Dialog Palladium" [level=3] [ref=e106]
+            - generic [ref=e107]: 15% off
+            - button "Save Lamy Dialog Palladium" [ref=e108] [cursor=pointer]
+            - generic [ref=e111]:
+              - paragraph [ref=e112]:
+                - strong [ref=e113]: ₹39,950.00
+                - deletion [ref=e114]: ₹47,000.00
+              - button "Add to cart" [ref=e116] [cursor=pointer]
+          - article [ref=e117]:
+            - link [ref=e118] [cursor=pointer]:
+              - /url: /shop/stationery/product/penlux-grande-wave-blue
+              - generic [ref=e119]:
+                - paragraph [ref=e120]: Fountain pens
+                - heading "Penlux Grande Wave — Blue" [level=3] [ref=e121]
+            - generic [ref=e122]: 10% off
+            - button "Save Penlux Grande Wave — Blue" [ref=e123] [cursor=pointer]
+            - generic [ref=e126]:
+              - paragraph [ref=e127]:
+                - strong [ref=e128]: ₹24,210.00
+                - deletion [ref=e129]: ₹26,900.00
+              - button "Add to cart" [ref=e131] [cursor=pointer]
+          - article [ref=e132]:
+            - link [ref=e133] [cursor=pointer]:
+              - /url: /shop/stationery/product/ystudio-classic-fountain-pen-brass
+              - generic [ref=e134]:
+                - paragraph [ref=e135]: Fountain pens
+                - heading "Ystudio Classic Fountain Pen — Brass" [level=3] [ref=e136]
+            - generic [ref=e137]: 10% off
+            - button "Save Ystudio Classic Fountain Pen — Brass" [ref=e138] [cursor=pointer]
+            - generic [ref=e141]:
+              - paragraph [ref=e142]:
+                - strong [ref=e143]: ₹15,480.00
+                - deletion [ref=e144]: ₹17,200.00
+              - button "Add to cart" [ref=e146] [cursor=pointer]
+      - region [ref=e147]:
+        - generic [ref=e148]:
+          - heading "Premium pen brands" [level=2] [ref=e149]
+          - generic [ref=e150]:
+            - link "LAMY" [ref=e151] [cursor=pointer]:
+              - /url: /shop/stationery/catalogue?q=LAMY
+              - img "LAMY"
+            - link "Penlux" [ref=e152] [cursor=pointer]:
+              - /url: /shop/stationery/catalogue?q=Penlux
+              - img "Penlux"
+            - link "YSTUDIO" [ref=e153] [cursor=pointer]:
+              - /url: /shop/stationery/catalogue?q=YSTUDIO
+              - img "YSTUDIO"
+            - link "Waterman" [ref=e154] [cursor=pointer]:
+              - /url: /shop/stationery/catalogue?q=Waterman
+              - img "Waterman"
+            - link "Pelikan" [ref=e155] [cursor=pointer]:
+              - /url: /shop/stationery/catalogue?q=Pelikan
+              - img "Pelikan"
+            - link "Platinum" [ref=e156] [cursor=pointer]:
+              - /url: /shop/stationery/catalogue?q=Platinum
+              - img "Platinum"
+      - region [ref=e157]:
+        - generic [ref=e158]:
+          - heading "Featured stationery discounts" [level=2] [ref=e159]
+          - link "Browse stationery" [ref=e160] [cursor=pointer]:
+            - /url: /shop/stationery/catalogue
+        - generic [ref=e161]:
+          - article [ref=e162]:
+            - link [ref=e163] [cursor=pointer]:
+              - /url: /shop/stationery/product/zebra-sarasa-clip-pen-0-5-mm-blue
+              - generic [ref=e164]:
+                - paragraph [ref=e165]: Gel pens
+                - heading "Zebra Sarasa Clip Gel Pen Set — 0.7 mm" [level=3] [ref=e166]
+            - generic [ref=e167]: 15% off
+            - button "Save Zebra Sarasa Clip Gel Pen Set — 0.7 mm" [ref=e168] [cursor=pointer]
+            - generic [ref=e171]:
+              - paragraph [ref=e172]:
+                - strong [ref=e173]: ₹420.75
+                - deletion [ref=e174]: ₹495.00
+              - button "Add to cart" [ref=e176] [cursor=pointer]
+          - article [ref=e177]:
+            - link [ref=e178] [cursor=pointer]:
+              - /url: /shop/stationery/product/turbo-mechanical-pencil-0-5-premium-resin-leads
+              - generic [ref=e179]:
+                - paragraph [ref=e180]: Mechanical pencils
+                - heading "Kaco Turbo Mechanical Pencil 0.5 Premium + Resin Leads" [level=3] [ref=e181]
+            - generic [ref=e182]: 15% off
+            - button "Save Kaco Turbo Mechanical Pencil 0.5 Premium + Resin Leads" [ref=e183] [cursor=pointer]
+            - generic [ref=e186]:
+              - paragraph [ref=e187]:
+                - strong [ref=e188]: ₹191.25
+                - deletion [ref=e189]: ₹225.00
+              - button "Add to cart" [ref=e191] [cursor=pointer]
+          - article [ref=e192]:
+            - link [ref=e193] [cursor=pointer]:
+              - /url: /shop/stationery/product/stabilo-boss-pastel-highlighter-pen-set
+              - generic [ref=e194]:
+                - paragraph [ref=e195]: Highlighters
+                - heading "Stabilo Boss Pastel Highlighter Pen Set" [level=3] [ref=e196]
+            - generic [ref=e197]: 15% off
+            - button "Save Stabilo Boss Pastel Highlighter Pen Set" [ref=e198] [cursor=pointer]
+            - generic [ref=e201]:
+              - paragraph [ref=e202]:
+                - strong [ref=e203]: ₹586.50
+                - deletion [ref=e204]: ₹690.00
+              - button "Add to cart" [ref=e206] [cursor=pointer]
+          - article [ref=e207]:
+            - link [ref=e208] [cursor=pointer]:
+              - /url: /shop/stationery/product/bold-week-planer-bold-rewritable-board
+              - generic [ref=e209]:
+                - paragraph [ref=e210]: Planners
+                - heading "Gifts of Love Rewritable Weekly Planner With Marker" [level=3] [ref=e211]
+            - generic [ref=e212]: 15% off
+            - button "Save Gifts of Love Rewritable Weekly Planner With Marker" [ref=e213] [cursor=pointer]
+            - generic [ref=e216]:
+              - paragraph [ref=e217]:
+                - strong [ref=e218]: ₹467.50
+                - deletion [ref=e219]: ₹550.00
+              - button "Add to cart" [ref=e221] [cursor=pointer]
+  - contentinfo [ref=e223]:
+    - generic [ref=e224]:
+      - generic [ref=e225]:
+        - link "Gupta Art and Stationery, home" [ref=e226] [cursor=pointer]:
+          - /url: /shop
+          - generic [ref=e227]:
+            - text: Gupta
+            - generic [ref=e228]: Art and Stationery
+        - paragraph [ref=e229]: Art materials and stationery for your workbench.
+        - link "Follow us on Instagram" [ref=e230] [cursor=pointer]:
+          - /url: https://www.instagram.com/gupta_artstore/
+      - navigation "Footer categories" [ref=e231]:
+        - link "Paints & Mediums" [ref=e232] [cursor=pointer]:
+          - /url: /shop/category/paints
+        - link "Brushes & Painting Tools" [ref=e233] [cursor=pointer]:
+          - /url: /shop/category/brushes
+        - link "Canvas" [ref=e234] [cursor=pointer]:
+          - /url: /shop/category/canvas
+        - link "Easels" [ref=e235] [cursor=pointer]:
+          - /url: /shop/category/easels
+        - link "Drawing & Illustration" [ref=e236] [cursor=pointer]:
+          - /url: /shop/category/drawing
+        - link "Papers & Pads" [ref=e237] [cursor=pointer]:
+          - /url: /shop/category/papers
+        - link "Accessories" [ref=e238] [cursor=pointer]:
+          - /url: /shop/category/accessories
+        - link "Brands" [ref=e239] [cursor=pointer]:
+          - /url: /shop/category/brands
+      - navigation "Store information" [ref=e240]:
+        - link "All materials" [ref=e241] [cursor=pointer]:
+          - /url: /shop/catalogue
+        - link "Stationery" [ref=e242] [cursor=pointer]:
+          - /url: /shop/stationery
+        - link "Privilege membership" [ref=e243] [cursor=pointer]:
+          - /url: /shop/privilege
+        - link "About this demo" [ref=e244] [cursor=pointer]:
+          - /url: /shop/about
+        - link "Privacy policy" [ref=e245] [cursor=pointer]:
+          - /url: /shop/privacy
+        - link "Refund policy" [ref=e246] [cursor=pointer]:
+          - /url: /shop/refunds
+    - generic [ref=e247]:
+      - generic [ref=e248]: Gupta Art and Stationery
+      - generic [ref=e249]: Demo catalogue
+  - status [ref=e250]

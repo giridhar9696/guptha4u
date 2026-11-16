@@ -1,0 +1,15 @@
+[    4867ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    5235ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    5601ms] [WARNING] GSAP target .studio-lift not found. https://gsap.com @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    7767ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    9046ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/kalam/grandfathers-collection.webp:0
+[    9049ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/vendor/storefront.js:0
+[    9062ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/vendor/pen-gallery.js:0
+[    9117ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/motion-tools.webp:0
+[    9117ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/stationery/pendant.webp:0
+[    9117ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/stationery/stationery.js:0
+[    9117ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/store.js:0
+[    9401ms] Transition was aborted because of invalid state. ViewTransition opt-in disabled
+[    9596ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/kalam/products/kalam-oxblood-classic.webp:0
+[    9596ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/kalam/products/kalam-golden-grain.webp:0
+[    9596ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8094/storefront/kalam/products/kalam-smoke-marble.webp:0
