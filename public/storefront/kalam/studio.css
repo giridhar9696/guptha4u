@@ -12,8 +12,21 @@
   --kalam-ease: cubic-bezier(.22,.78,.24,1);
   color-scheme: dark;
 }
-[data-department="kalam"] .department-header { background: #161514; }
-[data-department="kalam"] .stationery-nav a[aria-current] { color: var(--kalam-gold); }
+[data-department="kalam"] .department-header {
+  --color-canvas: #f7f3ec;
+  --color-surface: #fffdfa;
+  --color-muted: #efe8dd;
+  --color-ink: #29251f;
+  --color-secondary: #71695f;
+  --color-secondary-on-muted: #625a50;
+  --color-line: #ded6cb;
+  --color-control-line: #928579;
+  --color-focus: #8e6338;
+  color-scheme: light;
+  background: #fbf6e9;
+  color: var(--color-ink);
+}
+[data-department="kalam"] .stationery-nav a[aria-current] { color: #76501e; }
 [data-department="kalam"] .department-categories .category-nav { min-height: 40px; }
 [data-department="kalam"] .global-search input { border-color: var(--color-control-line); }
 [data-department="kalam"] :is(.button, .save, .back-to-top):focus-visible { outline-color: var(--color-focus); }
@@ -91,9 +104,9 @@
   background: var(--kalam-gold); color: #211a11; border-color: var(--kalam-gold);
 }
 [data-department="kalam"] :is(.kalam-action, .stationery-add .button):hover { background: #ffdfac; }
-.kalam-brands { border-top: 1px solid var(--color-line); padding-block: clamp(26px, 5vw, 72px); text-align: center; }
-.kalam-brands .stationery-brand-logos { margin-top: 22px; }
-.kalam-brands .stationery-brand-logos a { background: #eae1d5; }
+.catalogue-brands { border-top: 1px solid var(--color-line); padding-block: clamp(26px, 5vw, 72px); text-align: center; }
+.catalogue-brands .stationery-brand-logos { margin-top: 22px; }
+.catalogue-brands .stationery-brand-logos a { background: #eae1d5; }
 
 [data-department="kalam"] .pen-gallery { padding-top: 32px; }
 [data-department="kalam"] .pen-rail { --pen-size: clamp(100px, 24vw, 285px); }
@@ -137,3 +150,6 @@
 @media (prefers-reduced-motion: reduce) {
   .kalam-tile, .kalam-lamp, .kalam-light { transition: none; }
 }
+[data-department="kalam"] .catalogue-brands .stationery-brand-logos img { filter: brightness(0); }
+
+[data-department="kalam"] .catalogue-brands .stationery-brand-logos img[src*="/brands/"] { filter: none; }

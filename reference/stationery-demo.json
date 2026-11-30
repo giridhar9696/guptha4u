@@ -8,7 +8,8 @@
     "source": "https://scooboo.in/products/zebra-sarasa-clip-pen-0-5-mm-blue",
     "image_source": "https://scooboo.in/cdn/shop/files/Zebra_Sarasa_Clip_Gel_Pen_Set_-_0.7mm_copy_4.png?v=1754552874&width=640",
     "mrp": 49500,
-    "price": 42075
+    "price": 42075,
+    "brand": "Zebra"
   },
   {
     "id": "turbo-mechanical-pencil-0-5-premium-resin-leads",
@@ -19,7 +20,8 @@
     "source": "https://scooboo.in/products/turbo-mechanical-pencil-0-5-premium-resin-leads",
     "image_source": "https://scooboo.in/cdn/shop/files/Turbo_Mechanical_Pencil_0.5_Premium_Resin_Leads.png?v=1754909032&width=640",
     "mrp": 22500,
-    "price": 19125
+    "price": 19125,
+    "brand": "Kaco"
   },
   {
     "id": "stabilo-boss-pastel-highlighter-pen-set",
@@ -30,7 +32,8 @@
     "source": "https://scooboo.in/products/stabilo-boss-pastel-highlighter-pen-set",
     "image_source": "https://scooboo.in/cdn/shop/files/Stabilo_Boss_Pastel_Highlighter_Pen_Set_1_aac1eb35-93a3-4779-9dc8-f66466350adb.jpg?v=1763727158&width=640",
     "mrp": 69000,
-    "price": 58650
+    "price": 58650,
+    "brand": "Stabilo"
   },
   {
     "id": "scholar-a5-legend-notebook",
@@ -41,7 +44,8 @@
     "source": "https://scooboo.in/products/scholar-a5-legend-notebook",
     "image_source": "https://scooboo.in/cdn/shop/files/Scholar_A5_Legend_Notebook-13.jpg?v=1757590059&width=640",
     "mrp": 47500,
-    "price": 42750
+    "price": 42750,
+    "brand": "Scholar"
   },
   {
     "id": "bold-week-planer-bold-rewritable-board",
@@ -52,7 +56,8 @@
     "source": "https://scooboo.in/products/bold-week-planer-bold-rewritable-board",
     "image_source": "https://scooboo.in/cdn/shop/files/31.5x17.5_cm_Gifts_of_Love_Rewritable_Weekly_Planner_With_Marker.jpg?v=1766377410&width=640",
     "mrp": 55000,
-    "price": 46750
+    "price": 46750,
+    "brand": "Gifts of Love"
   },
   {
     "id": "post-it-yellow-notes-2-3-inch",
@@ -63,7 +68,8 @@
     "source": "https://scooboo.in/products/post-it-yellow-notes-2-3-inch",
     "image_source": "https://scooboo.in/cdn/shop/files/Post-it.jpg?v=1765274061&width=640",
     "mrp": 13000,
-    "price": 11700
+    "price": 11700,
+    "brand": "Post-it"
   },
   {
     "id": "kangaro-hd-10d-stapler",
@@ -74,7 +80,8 @@
     "source": "https://scooboo.in/products/kangaro-hd-10d-stapler",
     "image_source": "https://scooboo.in/cdn/shop/files/Red_Kangaro_HD-10D_Stapler.jpg?v=1770977771&width=640",
     "mrp": 12400,
-    "price": 11780
+    "price": 11780,
+    "brand": "Kangaro"
   },
   {
     "id": "sun-star-mini-portable-scissors",
@@ -85,7 +92,8 @@
     "source": "https://scooboo.in/products/sun-star-mini-portable-scissors",
     "image_source": "https://scooboo.in/cdn/shop/files/Sun_Star_Mini_Portable_Scissors-6.jpg?v=1761647694&width=640",
     "mrp": 55000,
-    "price": 46750
+    "price": 46750,
+    "brand": "Sun Star"
   },
   {
     "id": "kangaro-paper-punch-dp-52-y",
@@ -96,7 +104,8 @@
     "source": "https://scooboo.in/products/kangaro-paper-punch-dp-52-y",
     "image_source": "https://scooboo.in/cdn/shop/files/green_Kangaro_Paper_Punch_DP-52_Y.jpg?v=1769751169&width=640",
     "mrp": 22000,
-    "price": 19800
+    "price": 19800,
+    "brand": "Kangaro"
   },
   {
     "id": "deli-classic-clip-binders",
@@ -107,7 +116,8 @@
     "source": "https://scooboo.in/products/deli-classic-clip-binders",
     "image_source": "https://scooboo.in/cdn/shop/files/15mm.jpg?v=1769057813&width=640",
     "mrp": 9000,
-    "price": 8100
+    "price": 8100,
+    "brand": "Deli"
   },
   {
     "id": "solo-desk-organizer",
@@ -118,7 +128,8 @@
     "source": "https://scooboo.in/products/solo-desk-organizer",
     "image_source": "https://scooboo.in/cdn/shop/files/Solo_Desk_Organizer-6.jpg?v=1757659143&width=640",
     "mrp": 22500,
-    "price": 20250
+    "price": 20250,
+    "brand": "Solo"
   },
   {
     "id": "kaco-storage-tray-desktop",
@@ -129,7 +140,8 @@
     "source": "https://scooboo.in/products/kaco-storage-tray-desktop",
     "image_source": "https://scooboo.in/cdn/shop/files/Kaco_Lemo_Storage_Box_Desktop_1.jpg?v=1765182282&width=640",
     "mrp": 80000,
-    "price": 68000
+    "price": 68000,
+    "brand": "Kaco"
   },
   {
     "id": "solo-clear-folder",
@@ -140,7 +152,8 @@
     "source": "https://scooboo.in/products/solo-clear-folder",
     "image_source": "https://scooboo.in/cdn/shop/files/Solo_A4_Clear_Folder-Pack_Of_20.jpg?v=1758513770&width=640",
     "mrp": 29500,
-    "price": 26550
+    "price": 26550,
+    "brand": "Solo"
   },
   {
     "id": "deli-glue-stick-1",
@@ -151,7 +164,8 @@
     "source": "https://scooboo.in/products/deli-glue-stick-1",
     "image_source": "https://scooboo.in/cdn/shop/files/Deli_Glue_Stick-5.jpg?v=1770447117&width=640",
     "mrp": 2000,
-    "price": 1900
+    "price": 1900,
+    "brand": "Deli"
   },
   {
     "id": "deli-812-tape-dispenser",
@@ -162,7 +176,8 @@
     "source": "https://scooboo.in/products/deli-812-tape-dispenser",
     "image_source": "https://scooboo.in/cdn/shop/products/deli-812-tape-dispenser-tape-dispenser-scooboo-149225.jpg?v=1706543263&width=640",
     "mrp": 44000,
-    "price": 39600
+    "price": 39600,
+    "brand": "Deli"
   },
   {
     "id": "deli-30110-invisible-tape",
@@ -173,7 +188,8 @@
     "source": "https://scooboo.in/products/deli-30110-invisible-tape",
     "image_source": "https://scooboo.in/cdn/shop/files/Deli_Invisible_Tape.jpg?v=1770701164&width=640",
     "mrp": 7500,
-    "price": 6750
+    "price": 6750,
+    "brand": "Deli"
   },
   {
     "id": "maped-metal-geometry-box",
@@ -184,7 +200,8 @@
     "source": "https://scooboo.in/products/maped-metal-geometry-box",
     "image_source": "https://scooboo.in/cdn/shop/files/Maped_Metal_Geometry_Box-6_1314ad5f-c47b-41e8-b6cd-f5fc873e1a35.jpg?v=1764583507&width=640",
     "mrp": 52500,
-    "price": 49875
+    "price": 49875,
+    "brand": "Maped"
   },
   {
     "id": "right-choice-ruler-set",
@@ -195,7 +212,8 @@
     "source": "https://scooboo.in/products/right-choice-ruler-set",
     "image_source": "https://scooboo.in/cdn/shop/files/Kaco_Right_Choice_Ruler_Set.jpg?v=1765261202&width=640",
     "mrp": 20000,
-    "price": 17000
+    "price": 17000,
+    "brand": "Kaco"
   },
   {
     "id": "deli-w1589-modern-compact-calculator-12-digit",
@@ -206,7 +224,8 @@
     "source": "https://scooboo.in/products/deli-w1589-modern-compact-calculator-12-digit",
     "image_source": "https://scooboo.in/cdn/shop/files/Deli_Modern_Compact_Calculator_12_Digit-2.jpg?v=1770621206&width=640",
     "mrp": 68500,
-    "price": 58225
+    "price": 58225,
+    "brand": "Deli"
   },
   {
     "id": "retro-fountain-pen-m-nib",
@@ -221,7 +240,8 @@
       "transform": "translateY(5%)"
     },
     "mrp": 97500,
-    "price": 82875
+    "price": 82875,
+    "brand": "Kaco"
   },
   {
     "id": "lamy-dialog-palladium",
@@ -248,7 +268,8 @@
         "transform": "rotate(-0.34deg) scale(0.897) translate(0.11%,-0.23%)",
         "detailSrc": "/storefront/stationery/products/lamy-dialog-palladium-view-1-detail.webp"
       }
-    ]
+    ],
+    "brand": "LAMY"
   },
   {
     "id": "penlux-grande-wave-blue",
@@ -268,7 +289,8 @@
         "transform": "scale(1.102) translate(-1.02%,0.39%)",
         "detailSrc": "/storefront/stationery/products/penlux-grande-wave-blue-detail.webp"
       }
-    ]
+    ],
+    "brand": "Penlux"
   },
   {
     "id": "lamy-dialog-cc-blue",
@@ -295,7 +317,8 @@
         "transform": "rotate(-44.52deg) scale(0.646) translate(-0.20%,2.21%)",
         "detailSrc": "/storefront/stationery/products/lamy-dialog-cc-blue-view-1-detail.webp"
       }
-    ]
+    ],
+    "brand": "LAMY"
   },
   {
     "id": "penlux-grande-wave-marble",
@@ -315,7 +338,8 @@
         "transform": "scale(1.100) translate(0.08%,0.47%)",
         "detailSrc": "/storefront/stationery/products/penlux-grande-wave-marble-detail.webp"
       }
-    ]
+    ],
+    "brand": "Penlux"
   },
   {
     "id": "ystudio-classic-fountain-pen-brass",
@@ -335,7 +359,8 @@
         "transform": "scale(1.104) translate(0.00%,0.31%)",
         "detailSrc": "/storefront/stationery/products/ystudio-classic-fountain-pen-brass-detail.webp"
       }
-    ]
+    ],
+    "brand": "YSTUDIO"
   },
   {
     "id": "waterman-carene-sea-black",
@@ -362,7 +387,8 @@
         "transform": "rotate(0.00deg) scale(0.929) translate(-0.23%,0.08%)",
         "detailSrc": "/storefront/stationery/products/waterman-carene-sea-black-view-1-detail.webp"
       }
-    ]
+    ],
+    "brand": "Waterman"
   },
   {
     "id": "pelikan-m800-green-demonstrator",
@@ -389,7 +415,8 @@
         "transform": "scale(0.935) translate(0.31%,0.70%)",
         "detailSrc": "/storefront/stationery/products/pelikan-m800-green-demonstrator-view-1-detail.webp"
       }
-    ]
+    ],
+    "brand": "Pelikan"
   },
   {
     "id": "pelikan-classic-m205-white-fountain-pen",
@@ -409,7 +436,8 @@
         "transform": "scale(1.119) translate(1.41%,-0.23%)",
         "detailSrc": "/storefront/stationery/products/pelikan-classic-m205-white-fountain-pen-detail.webp"
       }
-    ]
+    ],
+    "brand": "Pelikan"
   },
   {
     "id": "platinum-fountain-pen",
@@ -429,6 +457,7 @@
         "transform": "scale(1.102) translate(0.70%,0.39%)",
         "detailSrc": "/storefront/stationery/products/platinum-fountain-pen-detail.webp"
       }
-    ]
+    ],
+    "brand": "Platinum"
   }
 ]

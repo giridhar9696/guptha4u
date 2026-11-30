@@ -39,7 +39,7 @@ def prepare(source, target, checkout_demo=False):
         count = snapshot.execute('SELECT count(*) FROM products').fetchone()[0]
 
     for filename in ('storefront.py', 'storefront_accounts.py', 'storefront_checkout.py', 'storefront_search.py',
-                     'storefront_hosted.py', 'storefront_stationery.py'):
+                     'storefront_hosted.py', 'storefront_stationery.py', 'storefront_story.py'):
         shutil.copy2(ROOT / filename, target / filename)
     shutil.copy2(ROOT / 'reference' / 'catalogue-navigation.json', target / 'reference')
     for filename in ('stationery-demo.json', 'kalam-demo.json'):

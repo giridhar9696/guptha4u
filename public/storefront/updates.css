@@ -134,9 +134,9 @@
 }
 
 .mrf-root, .meadow-fallback {
-  --mrf-sky: #e9ece3; --mrf-light: #f4f4ef; --mrf-ink: #202819;
-  --mrf-ground: #253019; --mrf-text: #eef1e6; --mrf-muted: #c2cdb7;
-  --mrf-line: #54634a;
+  --mrf-sky: #fbf6e9; --mrf-light: #fffaf0; --mrf-ink: #302515;
+  --mrf-ground: #b48b44; --mrf-text: #241c10; --mrf-muted: #382b18;
+  --mrf-line: #80602d;
   background: var(--mrf-ground); color: var(--mrf-text);
 }
 .mrf-hero { position: relative; display: grid; place-items: start center; min-height: clamp(345px, 40vw, 515px); background: var(--mrf-sky); color: var(--mrf-ink); isolation: isolate; overflow: clip; }
@@ -147,9 +147,9 @@
 .mrf-intro h2 { font-size: clamp(32px, 5vw, 68px); line-height: 1.04; }
 .mrf-intro em { display: block; }
 .mrf-intro p { margin-block: 12px 18px; }
-.mrf-intro .button { background: var(--mrf-ground); color: var(--mrf-text); border-color: var(--mrf-ground); }
+.mrf-intro .button { background: #61451e; color: #fffaf0; border-color: #61451e; }
 .mrf-intro .button:hover { background: var(--mrf-ink); }
-.mrf-wrap { padding-block: 30px 76px; }
+.mrf-wrap { padding-block: 30px 76px; font-weight: 500; }
 .mrf-grid { display: grid; grid-template-columns: minmax(210px, .8fr) minmax(0, 2.2fr); gap: 30px; }
 .mrf-brand p { margin-block: 14px; max-width: 29ch; color: var(--mrf-muted); }
 .footer-instagram { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14px; }
@@ -184,3 +184,39 @@
   .announcement.is-ticking .headline-track p { min-width: 0; white-space: normal; }
   .announcement.is-ticking .headline-track p[aria-hidden] { display: none; }
 }
+/* Shared heritage marks keep their footprint while crossfading every four seconds. */
+.wordmark .gupta-marks { position: relative; display: block; flex: none; width: 76px; height: 64px; background: #fff; border-radius: 6px; overflow: hidden; }
+.gupta-marks img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.gupta-mark-centenary { opacity: 0; }
+.site-header .gupta-mark-standard { animation: gupta-standard 8s linear infinite; }
+.site-header .gupta-mark-centenary { animation: gupta-centenary 8s linear infinite; }
+@keyframes gupta-standard { 0%, 44%, 100% { opacity: 1; } 50%, 94% { opacity: 0; } }
+@keyframes gupta-centenary { 0%, 44%, 100% { opacity: 0; } 50%, 94% { opacity: 1; } }
+.wordmark .gupta-lockup { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.wordmark .gupta-lockup .gupta-name-line { display: block; font: 500 14px/1.18 Arial, sans-serif; white-space: nowrap; letter-spacing: .035em; color: #282828; }
+.wordmark .gupta-lockup .gupta-amp { font: 500 12px/1 Arial, sans-serif; color: #282828; }
+.gupta-lockup b { color: #075ab3; font-weight: inherit; }
+.gupta-lockup i { color: #6b9225; font-style: normal; }
+.mrf-brand .gupta-lockup { background: #fff; border-radius: 4px; padding: 7px; }
+.wordmark img.wordmark-logo { object-fit: contain; background: #fff; padding: 3px; height: 65px; border: 0; }
+.mrf-intro .gupta-anniversary { display: block; width: min(320px, 65vw); height: auto; margin: 0 auto; border-radius: 8px; }
+.mrf-intro h2 { margin-bottom: 14px; }
+.catalogue-brands { padding-block: 44px; }
+.stationery-brand-logos a { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; min-height: 110px; padding: 18px; }
+.stationery-brand-logos a span { color: #202020; }
+a.subcategory:has(img), a.nav-leaf-link:has(img) { display: inline-flex; align-items: center; gap: 12px; }
+a.subcategory img, a.nav-leaf-link img { width: 75px; height: 26px; object-fit: contain; }
+@media (max-width: 1100px) { .wordmark .gupta-lockup .gupta-name-line { font-size: 11px; } .wordmark .gupta-marks { width: 62px; height: 58px; } }
+@media (max-width: 600px) { .wordmark .gupta-lockup .gupta-name-line { font-size: 10px; letter-spacing: 0; } .wordmark .gupta-marks { width: 55px; height: 53px; } }
+@media (prefers-reduced-motion: reduce) { .site-header .gupta-marks img { animation: none; } }
+
+.grandfather-story-portrait { aspect-ratio: 527 / 655; }
+.grandfather-story-portrait img { object-fit: contain; }
+@media (max-width: 850px) { .grandfather-story-portrait { aspect-ratio: 527 / 655; } }
+.grandfather-story .grandfather-story-portrait { aspect-ratio: 527 / 655; }
+.mrf-root .footer-instagram img { filter: brightness(0); }
+
+.mrf-wrap .wordmark .gupta-lockup .gupta-name-line { font-weight: 600; }
+.mrf-cols h3, .mrf-wrap .footer-location strong { font-weight: 700; }
+.catalogue-brands .stationery-brand-logos img[src*="/brands/"] { width: min(100%, 180px); height: 70px; max-height: 70px; filter: none; }
+.catalogue-brands .stationery-brand-logos a:has(img[src$="/scholar.png"]) { background: #263a4a; }

@@ -114,6 +114,13 @@ def run(port, server, storefront, root, run_browser):
         assert status == 200 and body.startswith(b'RIFF') and body[8:12] == b'WEBP'
 
     kalam_home = request(stationery.KALAM)
+    our_story = request('/shop/about')
+    assert 'data-gupta-story' in our_story and 'Vinnakota' in our_story
+    assert our_story.count('class="story-message"') == 7
+    assert '1961' in our_story and 'data-archive-dialog' not in our_story
+    assert '/history/page-' not in our_story and 'film.sticqr.in/immersive/gupta-brothers' in our_story
+    status, _, photo = storefront.storefront_response('/storefront/history/shop-original.webp', '', unexpected_inventory, base)
+    assert status == 200 and photo.startswith(b'RIFF')
     assert 'data-department="kalam"' in kalam_home and kalam_home.count('class="kalam-tile"') == 2
     assert 'Brands we provide' in kalam_home and 'maps.app.goo.gl/ohs2bGtUZy9zZHdw7' in kalam_home
     for department in ('kalam', 'stationery'):
@@ -130,7 +137,11 @@ def run(port, server, storefront, root, run_browser):
         content = request(path)
         assert 'data-pen-gallery' in content and content.count('class="stationery-product"') == 17
         assert 'button outline kalam-back' in content and 'class="kalam-lamp"' not in content
-    assert 'Representative portrait' in request(stationery.group_url('grandfathers-collection'))
+    heritage = request(stationery.group_url('grandfathers-collection'))
+    assert 'Sri V. J Gupta, Ex-M.P' in heritage and '1889–1963' in heritage
+    assert 'sri-v-j-gupta.png' in heritage and 'Representative portrait' not in heritage
+    brand_results = request('/shop/kalam/catalogue?brand=LAMY')
+    assert 'Lamy Dialog Palladium' in brand_results and 'Waterman Car' not in brand_results
     kalam_ids = ','.join('stationery:' + p['id'] for p in stationery.kalams())
     status, _, body = storefront.storefront_response(
         '/api/storefront/products', urlencode({'ids': kalam_ids}), unexpected_inventory, base)

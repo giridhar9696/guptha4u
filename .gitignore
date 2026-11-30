@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+
+# Local authoring scratch and original magazine scans
+tmp/
+output/
+.playwright-cli/
+reference/gupta-magazine/

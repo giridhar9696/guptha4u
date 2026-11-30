@@ -1,6 +1,8 @@
 import { gsap } from "gsap"
 import Lenis from "lenis"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import "./storefront-loading"
+import "./story"
 
 const motion = matchMedia("(prefers-reduced-motion: no-preference)")
 const fine = matchMedia("(hover: hover) and (pointer: fine)")
@@ -49,7 +51,7 @@ function scrollToTop(event: Event) {
   event.preventDefault()
   lenis ??= new Lenis({ smoothWheel: false })
   gsap.ticker.add(scrollFrame)
-  lenis.scrollTo(0, { duration: .65, onComplete: () => gsap.ticker.remove(scrollFrame) })
+  lenis.scrollTo(0, { duration: .65, onComplete: () => { if (!document.querySelector("[data-gupta-story]")) gsap.ticker.remove(scrollFrame) } })
 }
 
 function syncPreferences() {
@@ -62,6 +64,12 @@ function syncPreferences() {
     const animated = ".studio-lift, .product-card, .product-image img, .announcement-link .icon, [data-demo-result]"
     gsap.killTweensOf(animated)
     gsap.set(animated, { clearProps: "transform,opacity" })
+  }
+  if (motion.matches && fine.matches && document.querySelector("[data-gupta-story]") && !lenis) {
+    lenis = new Lenis({ lerp: .08, smoothWheel: true, wheelMultiplier: .9, anchors: true })
+    lenis.on("scroll", ScrollTrigger.update)
+    gsap.ticker.add(scrollFrame)
+    gsap.ticker.lagSmoothing(0)
   }
   void prepareStudio()
 }

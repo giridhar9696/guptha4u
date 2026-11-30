@@ -18,13 +18,14 @@ from storefront_checkout import (BODY_LIMIT, CHECKOUT_API, POST_PATHS, demo_enab
 from storefront_hosted import HOSTED_DEMO, DATABASE_ERRORS, apply_hosted_stock
 import storefront_accounts as accounts
 import storefront_stationery as stationery
+import storefront_story as story
 
 ROOT = Path(__file__).resolve().parent
 CATALOGUE_PREVIEW = os.environ.get('GUPTHA_CATALOGUE_PREVIEW') == '1'
 ASSETS = ROOT / 'public' / 'storefront'
 MEDIA = Path(os.environ.get('GUPTHA_MEDIA', ASSETS / 'media')).resolve()
 BRAND = 'Gupta Art and Stationery'
-BRAND_LOGO = '/storefront/gupta-1916.svg'
+BRAND_LOGO = '/storefront/gupta-logo.svg'
 SHOP = '/shop'
 DEPARTMENTS = {'art': (SHOP, 'Art Store'), 'stationery': (stationery.STATIONERY, 'Stationery'),
                'kalam': (stationery.KALAM, 'Kalam')}
@@ -245,8 +246,9 @@ def category_url(key, subcategory='', leaf=''):
 
 def section_link(key, group, leaf='', css=''):
     name = leaf or ('More materials' if group == MORE_MATERIALS else group)
+    label = stationery.brand_label(name) if key == 'brands' and leaf else escape(name)
     return (f'<a class="{css}" href="{escape(category_url(key, group, leaf))}" '
-            f'data-studio-link>{escape(name)}</a>')
+            f'data-studio-link>{label}</a>')
 
 
 def nav_links(products=None, dropdown=False):
@@ -281,9 +283,9 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
                   '<a href="/shop/catalogue">All materials</a>' + nav_links(products, True))
     current = ' aria-current="true"'
     navigation = '<nav class="stationery-nav" aria-label="Store departments">' + ''.join(
-        f'<a href="{href}" data-department-switch="{key}"{current if key == department else ""}>'
+        f'<a href="{href}" data-department-switch="{key}"{current if key == department and path != "/shop/about" else ""}>'
         f'{stationery.kalam_signature() if key == "kalam" else label}</a>'
-        for key, (href, label) in DEPARTMENTS.items()) + '</nav>'
+        for key, (href, label) in DEPARTMENTS.items()) + '<a class="story-nav-link" href="/shop/about"' + (' aria-current="page"' if path == '/shop/about' else '') + '>Our Story</a></nav>'
     mobile_navigation = f'''<details class="mobile-nav"><summary aria-label="Browse categories">{icon('menu')}</summary>
     <nav aria-label="Mobile categories">{categories}</nav>
   </details>'''
@@ -293,8 +295,8 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
     member_link = '<a href="/shop/privilege">Privilege membership</a>' if demo else ''
     saved_query = '' if department == 'art' else f'?department={department}'
     wordmark = (f'<a href="{SHOP}" class="wordmark" aria-label="{BRAND}, home">'
-                f'<img class="wordmark-logo" src="{BRAND_LOGO}" alt="" width="54" height="54">'
-                '<div><span>Gupta</span><small>Art and Stationery</small></div></a>')
+                f'<span class="gupta-marks" aria-hidden="true"><img class="gupta-mark-standard" src="{BRAND_LOGO}" alt="" width="72" height="64"><img class="gupta-mark-centenary" src="/storefront/gupta-centenary.svg" alt="" width="72" height="64"></span>'
+                '<div class="gupta-lockup"><span class="gupta-name-line"><b>G</b>UPTA <i>S</i>TATIONERY</span><span class="gupta-amp">&amp;</span><span class="gupta-name-line"><b>GUPTA’S</b> <i>ART STORE</i></span></div></a>')
     return f'''<!doctype html>
 <html lang="en" data-type="product">
 <head>
@@ -312,6 +314,7 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
 <link rel="stylesheet" href="/storefront/studio.css">
 <link rel="stylesheet" href="/storefront/polish.css">
 <link rel="stylesheet" href="/storefront/updates.css">
+<link rel="stylesheet" href="/storefront/story.css">
 <link rel="stylesheet" href="/storefront/stationery/stationery.css">
 {'<link rel="stylesheet" href="/storefront/kalam/studio.css">' if kalam_page else ''}
 {'<script defer src="/storefront/stationery/stationery.js"></script>' if stationery_page or kalam_page else ''}
@@ -376,7 +379,10 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
 <div data-meadow-footer data-demo-checkout="{int(demo)}"><footer class="site-footer meadow-fallback">
   <div class="wrap footer-grid">
     <div>{wordmark}
+    <img class="gupta-anniversary" src="/storefront/gupta-centenary.svg" alt="Gupta Brothers celebrating 100 years, 1916–2016" width="280" height="162">
+    <p>A century of inspiring your next creation.</p>
     <p>Art materials and stationery for your workbench.</p>
+    <a class="footer-film" href="https://film.sticqr.in/immersive/gupta-brothers" target="_blank" rel="noopener noreferrer"><span class="footer-film-images"><img class="footer-film-art" src="/storefront/history/immersive-artwork.png" alt="Gupta Brothers immersive artwork" width="80" height="100" loading="lazy"><img src="/storefront/history/immersive-qr.svg" alt="Scan to open the Gupta Brothers immersive film" width="120" height="120" loading="lazy"></span><strong>Scan to discover Gupta Brothers</strong><span>Watch our story ↗</span></a>
     <a class="footer-instagram" href="https://www.instagram.com/gupta_artstore/"><img src="/storefront/instagram.svg" alt="" width="20" height="20">Follow us on Instagram</a>
     <address class="footer-location">
       <strong>G S 1916 · Gupta’s Art Store</strong>
@@ -385,7 +391,7 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
       <a href="{STORE_MAP}">Get directions</a>
     </address></div>
     <nav aria-label="Footer categories">{nav_links()}</nav>
-    <nav aria-label="Store information"><a href="/shop/catalogue">All materials</a><a href="{stationery.STATIONERY}">Stationery</a><a href="{stationery.KALAM}">Kalam</a>{member_link}<a href="/shop/about">About this demo</a><a href="/shop/privacy">Privacy policy</a><a href="/shop/refunds">Refund policy</a></nav>
+    <nav aria-label="Store information"><a href="/shop/catalogue">All materials</a><a href="{stationery.STATIONERY}">Stationery</a><a href="{stationery.KALAM}">Kalam</a>{member_link}<a href="/shop/about">Our Story</a><a href="/shop/privacy">Privacy policy</a><a href="/shop/refunds">Refund policy</a></nav>
   </div>
   <div class="wrap footer-bottom"><span>{BRAND}</span><span>Demo catalogue</span></div>
 </footer></div>
@@ -1107,8 +1113,9 @@ def storefront_response(path, query, connect, origin, raw_cookies=''):
         notice = ''
         content = demo_page(view)
     elif path == SHOP + '/about':
-        title = 'About this demo'
-        content = f'<section class="wrap page prose">{trail(title)}<h1>{title}</h1><p>{BRAND} is a private demonstration storefront using the store’s ERP catalogue. Imported prices and availability reflect the dated supplier snapshot linked on each product page.</p><p>You can browse materials and save them in your browser.</p></section>'
+        title = 'Our Story'
+        desc = 'Discover the Gupta Brothers story since 1916 through the founder, family archive and Golden Jubilee souvenir.'
+        content = story.page()
     elif path == SHOP + '/privacy':
         title = 'Privacy policy'
         content = f'''<section class="wrap page prose">{trail(title)}<h1>{title}</h1>

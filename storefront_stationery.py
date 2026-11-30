@@ -25,7 +25,11 @@ COLLECTIONS = {
     'grandfathers-collection': ('Grandfather’s Collection', 'A demo selection inspired by pens worth passing down.'),
 }
 BRANDS = (('LAMY', 'lamy.svg'), ('Penlux', 'penlux.png'), ('YSTUDIO', 'ystudio.png'),
-          ('Waterman', 'waterman.svg'), ('Pelikan', 'pelikan.svg'), ('Platinum', 'platinum.svg'))
+          ('Waterman', 'waterman.svg'), ('Pelikan', 'pelikan.svg'), ('Platinum', 'platinum.svg'),
+          ('Deli', 'brands/deli.png'), ('Gifts of Love', 'brands/gifts-of-love.png'),
+          ('Kaco', 'brands/kaco.png'), ('Kangaro', 'brands/kangaro.jpg'), ('Maped', 'brands/maped.svg'),
+          ('Post-it', 'brands/post-it.svg'), ('Scholar', 'brands/scholar.png'), ('Solo', 'brands/solo.webp'),
+          ('Stabilo', 'brands/stabilo.png'), ('Sun Star', 'brands/sun-star.png'), ('Zebra', 'brands/zebra.png'))
 CART_ID = r'stationery:[a-z0-9-]{1,120}'
 
 # Hand-traced silhouettes on the approved scene keep the shelves still on hover.
@@ -223,14 +227,16 @@ def card(p, price, save_button):
 </article>'''
 
 
-def listing(price, save_button, group='', query='', kind='', *, kalam=False):
+def listing(price, save_button, group='', query='', kind='', *, kalam=False, brand=''):
     products = [p for p in (kalams() if kalam else catalogue())
                 if (kalam or p['group'] in GROUPS) and (not group or p['group'] == group)]
+    if brand:
+        products = [p for p in products if p.get('brand', '').casefold() == brand.casefold()]
     types = sorted({p['type'] for p in products})
     if kind:
         products = [p for p in products if p['type'] == kind]
     products = search_products(query, products)
-    heading = (f'Results for “{query}”' if query else kind or
+    heading = (f'Results for “{query}”' if query else brand or kind or
                ('In this collection' if group else 'Browse Kalam' if kalam else 'Browse stationery'))
     path = group_url(group) if group else (KALAM if kalam else STATIONERY) + '/catalogue'
     filters = ''
@@ -253,12 +259,26 @@ def listing(price, save_button, group='', query='', kind='', *, kalam=False):
 </section>'''
 
 
+def brand_label(name):
+    asset = next((asset for brand, asset in BRANDS if brand.casefold() == name.casefold()), None)
+    image = f'<img src="{ASSETS}/{asset}" alt="" width="140" height="42" loading="lazy">' if asset else ''
+    label_class = ' class="sr-only"' if asset and asset.startswith('brands/') else ''
+    return f'{image}<span{label_class}>{escape(name)}</span>'
+
+
+def brand_section(products, root):
+    names = sorted({p['brand'] for p in products if p.get('brand')}, key=str.casefold)
+    links = ''.join(f'<a href="{root}/catalogue?{urlencode({"brand": name})}">{brand_label(name)}</a>' for name in names)
+    return f'<section class="wrap catalogue-brands"><h2>Brands we provide</h2><div class="stationery-brand-logos">{links}</div></section>'
+
+
 def home_sections(price, save_button, membership):
     deals = sorted((p for p in catalogue() if p['group'] in GROUPS),
                    key=lambda p: public_product(p)['discount'], reverse=True)[:4]
     return f'''
 <div id="stationery-products">
   {membership}
+  {brand_section([p for p in catalogue() if p["group"] in GROUPS], STATIONERY)}
   <section class="wrap stationery-catalogue" aria-labelledby="stationery-deals-heading">
     <div class="stationery-section-title"><h2 id="stationery-deals-heading">Featured stationery discounts</h2>
       <a class="button outline" href="{STATIONERY}/catalogue">Browse stationery</a></div>
@@ -295,13 +315,14 @@ def grandfather_story():
 <section class="grandfather-story" aria-labelledby="grandfather-story-heading">
   <div class="wrap grandfather-story-inner">
     <figure class="grandfather-story-portrait">
-      <span class="grandfather-story-portrait-note">Representative portrait</span>
-      <img src="/storefront/kalam/representative-portrait.webp"
-           alt="Illustrative black-and-white portrait of an elderly bookseller reading."
-           loading="lazy" decoding="async" width="760" height="950">
+      <figcaption class="grandfather-story-portrait-note">Sri V. J Gupta, Ex-M.P<br>1889–1963</figcaption>
+      <img src="/storefront/kalam/sri-v-j-gupta.png"
+           alt="Sri V. J Gupta, Ex-M.P, 1889–1963."
+           loading="lazy" decoding="async" width="527" height="655">
     </figure>
     <div class="grandfather-story-copy">
       <h2 id="grandfather-story-heading">Gupta since 1916</h2>
+      <a class="button outline" href="/shop/about">Discover our full story ↗</a>
       <p>Gupta Brothers Books was established in 1916 by Mr. V.J. Gupta. It has grown from humble beginnings and has now become a household name for books. Taken over by the children of Mr. V.J. Gupta, Gupta Brothers Books have opened up three branches that are strategically located in various parts of the city, in order to cater to the burgeoning requirements of students, teachers, academicians and connoisseurs of literature.</p>
       <p>There are many who just drop by to spend a few hours in the shop, just to browse around. Culture and tradition continue to be the hallmark of Gupta Brothers Books. Gupta Brothers Books has always been more than just a book shop. Many distinguished writers including Manepalli Ramachandra Sastry, Cetti Laksminarasimham and others…</p>
     </div>
@@ -359,11 +380,7 @@ def page(path, params, price, save_button, membership):
     if not suffix:
         if not kalam:
             return 200, name, hero('') + home_sections(price, save_button, membership)
-        logos = ''.join(f'<a href="{KALAM}/catalogue?{urlencode({"q": brand})}">'
-                        f'<img src="{ASSETS}/{asset}" alt="{brand}" loading="lazy" decoding="async"></a>'
-                        for brand, asset in BRANDS)
-        return 200, name, (kalam_hero('') + '<section class="kalam-brands wrap">'
-                           '<h2>Brands we provide</h2><div class="stationery-brand-logos">' + logos + '</div></section>')
+        return 200, name, kalam_hero('') + brand_section(kalams(), KALAM)
     if suffix in groups:
         kind = params.get('type', [''])[0][:60]
         if kalam:
@@ -377,7 +394,7 @@ def page(path, params, price, save_button, membership):
         query = params.get('q', [''])[0].strip()[:100]
         return 200, f'{name} catalogue', ('<div class="wrap stationery-catalogue-top">'
                                          f'<a class="button outline" href="{root}">← Back to {name}</a><h1>{name} catalogue</h1></div>'
-                                         + listing(price, save_button, query=query, kalam=kalam))
+                                         + listing(price, save_button, query=query, kalam=kalam, brand=params.get('brand', [''])[0][:100]))
     product_id = suffix.removeprefix('product/')
     if suffix.startswith('product/') and (p := next((p for p in (kalams() if kalam else catalogue())
                                                       if p['id'] == product_id and p['group'] in groups), None)):
