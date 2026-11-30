@@ -81,11 +81,11 @@
 .studio-loading[data-loading-mode="kalam-entry"] > [data-kalam-loader] { display: block; width: min(76vw, 520px); }
 .kalam-signature { display: block; width: 100%; height: auto; }
 .loader-logo {
-  width: clamp(150px, 28vw, 206px); height: auto; aspect-ratio: 1;
+  width: clamp(150px, 28vw, 206px); height: auto; aspect-ratio: 600 / 725;
   overflow: visible; background: #fff; box-shadow: 0 8px 28px #3b2d2110;
 }
-.loader-logo [data-logo-stroke] { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.is-painting .loader-logo-finish, .loader-paintbrush { opacity: 0; }
+.loader-logo [data-logo-stroke] { fill: none; stroke: #fff; stroke-linecap: square; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.loader-paintbrush { opacity: 0; }
 .loader-paintbrush { filter: drop-shadow(6px 8px 7px #36261b38); }
 .studio-loading > p { font-size: 14px; font-weight: 700; }
 .stationery-loader { width: 64px; height: 64px; fill: none; stroke: #805322; stroke-width: 2; stroke-linejoin: round; animation: stationery-ink .8s var(--ease) both; }

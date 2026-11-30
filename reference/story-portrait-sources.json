@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Dr. S. Radhakrishnan",
+    "source": "https://vicepresidentofindia.nic.in/former-head/dr-sarvepalli-radhakrishnan/",
+    "credit": "Vice President of India portrait archive",
+    "asset": "radhakrishnan.webp"
+  },
+  {
+    "name": "Indira Gandhi",
+    "source": "https://commons.wikimedia.org/wiki/File:Indira_Gandhi_official_portrait.png",
+    "credit": "Government of India official portrait; Wikimedia Commons",
+    "asset": "indira-gandhi.webp"
+  },
+  {
+    "name": "Vijayalakshmi Pandit",
+    "source": "https://commons.wikimedia.org/wiki/File:Vijaya_Lakshmi_Pandit.jpg",
+    "credit": "National Portrait Gallery / Wikimedia Commons; public domain India",
+    "asset": "vijayalakshmi-pandit.webp"
+  },
+  {
+    "name": "V. V. Giri",
+    "source": "https://commons.wikimedia.org/wiki/File:V.V.Giri.jpg",
+    "credit": "Photo Division, Government of India, 1947; Wikimedia Commons, public domain India",
+    "asset": "v-v-giri.webp"
+  },
+  {
+    "name": "K. R. Srinivasa Iyengar",
+    "source": "https://commons.wikimedia.org/wiki/File:KRSrinivasaiyengar.jpg",
+    "credit": "Wikimedia Commons portrait",
+    "asset": "srinivasa-iyengar.webp"
+  },
+  {
+    "name": "D. Sanjivayya",
+    "source": "https://commons.wikimedia.org/wiki/File:Damodaram_Sanjivayya_2008_stamp_of_India.jpg",
+    "credit": "India Post commemorative portrait; Wikimedia Commons",
+    "asset": "sanjivayya.webp"
+  },
+  {
+    "name": "Tenneti Viswanadham",
+    "source": "https://commons.wikimedia.org/wiki/File:Tenneti_Viswanatham_2004_stamp_of_India.jpg",
+    "credit": "India Post commemorative portrait; Wikimedia Commons",
+    "asset": "tenneti-viswanadham.webp"
+  }
+]

@@ -14,6 +14,12 @@ if (loader && motion.matches) toolsImage.src = "/storefront/motion-tools.webp"
 
 if (loader?.dataset.loadingMode === "opening" && !loader.hidden) {
   const brush = loader.querySelector<SVGGElement>(".loader-paintbrush")!
+  // The document keeps rendering behind the overlay; wait only for first-screen assets.
+  const firstScreen = Array.from(document.querySelectorAll<HTMLImageElement>("main img, .wordmark img"))
+    .filter(image => image.loading !== "lazy" && image.getBoundingClientRect().top < innerHeight).slice(0, 12)
+  const ready = Promise.allSettled([document.fonts.ready, ...firstScreen.map(image => image.decode())])
+  let assetsReady = false
+  void ready.then(() => { assetsReady = true; if (opening?.paused()) opening.resume() })
   opening = gsap.timeline({ onComplete: () => {
     loader.hidden = true
     loader.classList.remove("is-painting")
@@ -29,11 +35,11 @@ if (loader?.dataset.loadingMode === "opening" && !loader.hidden) {
     }
     opening!.call(follow)
       .to(brush, { opacity: 1, duration: .13, ease: "sine.out" })
-      .to(progress, { value: 1, duration: [1.2, .32, .91][index], ease: "sine.inOut", onUpdate: follow })
+      .to(progress, { value: 1, duration: [1.9, 1.25, .5][index], ease: "sine.inOut", onUpdate: follow })
       .to(brush, { opacity: 0, duration: .14, ease: "sine.in" })
   })
-  opening.to(".loader-logo-finish", { opacity: 1, duration: .26, ease: "sine.out" })
-    .to(loader, { opacity: 0, duration: .42, ease: "power2.inOut" }, "+=.14")
+  opening.call(() => { if (!assetsReady) opening!.pause() })
+    .to(loader, { opacity: 0, duration: .65, ease: "power2.inOut" }, "+=.3")
 }
 
 const bands = 88

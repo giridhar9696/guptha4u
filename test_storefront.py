@@ -117,6 +117,11 @@ def run(port, server, storefront, root, run_browser):
     our_story = request('/shop/about')
     assert 'data-gupta-story' in our_story and 'Vinnakota' in our_story
     assert our_story.count('class="story-message"') == 7
+    assert 'department-categories' not in our_story
+    assert our_story.count('class="story-message-portrait"') == 7
+    assert 'data-story-timeline' in our_story and 'Milestone illustration' in our_story
+    assert 'loader-logo-finish' not in our_story and 'viewBox="0 0 600 725"' in our_story
+    assert 'immersive-qr.svg' not in our_story
     assert '1961' in our_story and 'data-archive-dialog' not in our_story
     assert '/history/page-' not in our_story and 'film.sticqr.in/immersive/gupta-brothers' in our_story
     status, _, photo = storefront.storefront_response('/storefront/history/shop-original.webp', '', unexpected_inventory, base)

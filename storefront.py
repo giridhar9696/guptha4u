@@ -11,6 +11,7 @@ import os
 import re
 import sqlite3
 import unicodedata
+import xml.etree.ElementTree as ET
 from urllib.parse import parse_qs, urlencode, urlsplit
 from storefront_search import search_ids
 from storefront_checkout import (BODY_LIMIT, CHECKOUT_API, POST_PATHS, demo_enabled, submit_demo,
@@ -267,6 +268,35 @@ def nav_links(products=None, dropdown=False):
     return ''.join(links)
 
 
+@lru_cache(maxsize=1)
+def painted_logo():
+    """Reveal the actual brand paths, using the same coordinates as the brush tip."""
+    namespace = 'http://www.w3.org/2000/svg'
+    tag = lambda name: '{' + namespace + '}' + name
+    ET.register_namespace('', namespace)
+    logo = ET.fromstring((ASSETS / 'gupta-logo.svg').read_text(encoding='utf-8'))
+    logo.attrib.update({'class': 'loader-logo', 'aria-hidden': 'true'})
+    defs = logo.find(tag('defs'))
+    paths = (
+        ('blue', 'M544 69H216C130 69 89 114 89 195V426C89 512 130 551 216 551H495V236', '112'),
+        ('green', 'M220 122C158 245 230 309 368 356S559 465 544 598', '172'),
+        ('year', 'M50 660H570', '92'),
+    )
+    for name, path, width in paths:
+        mask = ET.SubElement(defs, tag('mask'), {'id': 'paint-' + name, 'maskUnits': 'userSpaceOnUse', 'x': '0', 'y': '0', 'width': '600', 'height': '725'})
+        ET.SubElement(mask, tag('path'), {'data-logo-stroke': name, 'pathLength': '1', 'd': path, 'stroke-width': width})
+    for node, name in zip(list(logo)[1:], ('blue', 'green', 'year')):
+        index = list(logo).index(node)
+        logo.remove(node)
+        group = ET.Element(tag('g'), {'mask': 'url(#paint-' + name + ')'})
+        group.append(node)
+        logo.insert(index, group)
+    brush = ET.SubElement(logo, tag('g'), {'class': 'loader-paintbrush'})
+    crop = ET.SubElement(brush, tag('svg'), {'x': '-27', 'y': '-214', 'width': '56', 'height': '220', 'viewBox': '150 0 85 390'})
+    ET.SubElement(crop, tag('image'), {'href': '/storefront/motion-tools.webp', 'width': '768', 'height': '768'})
+    return ET.tostring(logo, encoding='unicode')
+
+
 def layout(title, description, path, content, origin, notice='', noindex=False, structured=None, products=(), demo=False,
            saved_department='art'):
     full_title = BRAND if not title else f'{title} | {BRAND}'
@@ -327,20 +357,7 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
 </head>
 <body data-department="{department}"{' data-catalogue-preview' if CATALOGUE_PREVIEW else ''}>
 <div class="studio-loading" data-studio-loading hidden>
-  <svg class="loader-logo" viewBox="0 0 1200 1200" aria-hidden="true">
-    <defs><mask id="gupta-paint-mask">
-      <path data-logo-stroke pathLength="1" d="M930 232H430C310 232 250 300 250 412V755C250 875 310 937 430 937H914" stroke-width="178"/>
-      <path data-logo-stroke pathLength="1" d="M860 475V660" stroke-width="156"/>
-      <path data-logo-stroke pathLength="1" d="M425 378C407 489 510 565 680 639S918 758 866 919" stroke-width="176"/>
-      <rect class="loader-logo-finish" width="1200" height="1200" fill="#fff"/>
-    </mask></defs>
-    <image href="{BRAND_LOGO}" width="1200" height="1200" mask="url(#gupta-paint-mask)"/>
-    <g class="loader-paintbrush">
-      <svg x="-205" y="-400" width="410" height="410" viewBox="0 0 384 384">
-        <image href="/storefront/motion-tools.webp" width="768" height="768"/>
-      </svg>
-    </g>
-  </svg>
+  {painted_logo()}
   <span class="art-loader" aria-hidden="true"></span>
   <svg class="stationery-loader" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54 18 30 39 9l16 16-21 21-24 8Zm0 0 20-20m-4-4a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"/></svg>
   <div class="department-morph" aria-hidden="true"><canvas width="192" height="192"></canvas><canvas width="192" height="192"></canvas></div>
@@ -370,8 +387,7 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
     <a href="/shop/cart{saved_query}" class="bag" aria-label="Cart">{icon('bag')} <span data-cart-count>0</span></a>
   </div>
 </div>
-<div class="department-categories"><nav class="wrap category-nav" data-category-navigation
-  aria-label="{department.capitalize() if department != 'art' else 'Shop'} categories">{categories}</nav></div>
+{'' if path == '/shop/about' else f'<div class="department-categories"><nav class="wrap category-nav" data-category-navigation aria-label="{department.capitalize() if department != "art" else "Shop"} categories">{categories}</nav></div>'}
 </header>
 {'<p class="catalogue-preview-note">Catalogue preview · Browse materials and search the demo range.</p>' if CATALOGUE_PREVIEW else ''}
 <div data-store-announcement>{notice}</div>
@@ -382,7 +398,7 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
     <img class="gupta-anniversary" src="/storefront/gupta-centenary.svg" alt="Gupta Brothers celebrating 100 years, 1916–2016" width="280" height="162">
     <p>A century of inspiring your next creation.</p>
     <p>Art materials and stationery for your workbench.</p>
-    <a class="footer-film" href="https://film.sticqr.in/immersive/gupta-brothers" target="_blank" rel="noopener noreferrer"><span class="footer-film-images"><img class="footer-film-art" src="/storefront/history/immersive-artwork.png" alt="Gupta Brothers immersive artwork" width="80" height="100" loading="lazy"><img src="/storefront/history/immersive-qr.svg" alt="Scan to open the Gupta Brothers immersive film" width="120" height="120" loading="lazy"></span><strong>Scan to discover Gupta Brothers</strong><span>Watch our story ↗</span></a>
+    <a class="footer-film" href="https://film.sticqr.in/immersive/gupta-brothers" target="_blank" rel="noopener noreferrer"><span class="footer-film-images"><img class="footer-film-art" src="/storefront/history/immersive-artwork.png" alt="Original Gupta Brothers illustrated QR artwork" width="2628" height="3033" loading="lazy"></span><strong>Scan to discover Gupta Brothers</strong><span>Watch our story ↗</span></a>
     <a class="footer-instagram" href="https://www.instagram.com/gupta_artstore/"><img src="/storefront/instagram.svg" alt="" width="20" height="20">Follow us on Instagram</a>
     <address class="footer-location">
       <strong>G S 1916 · Gupta’s Art Store</strong>
@@ -390,8 +406,8 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
       <a href="tel:+918912562196">{STORE_PHONE}</a>
       <a href="{STORE_MAP}">Get directions</a>
     </address></div>
-    <nav aria-label="Footer categories">{nav_links()}</nav>
-    <nav aria-label="Store information"><a href="/shop/catalogue">All materials</a><a href="{stationery.STATIONERY}">Stationery</a><a href="{stationery.KALAM}">Kalam</a>{member_link}<a href="/shop/about">Our Story</a><a href="/shop/privacy">Privacy policy</a><a href="/shop/refunds">Refund policy</a></nav>
+    <nav aria-label="Explore our stores"><a href="/shop">Art Store</a><a href="/shop/catalogue">All art materials</a><a href="{stationery.STATIONERY}">Stationery</a><a href="{stationery.STATIONERY}/catalogue">All stationery</a><a href="{stationery.KALAM}">Kalam studio</a></nav>
+    <nav aria-label="Collections and your account"><a href="{stationery.KALAM}/premium-pens">Premium Kalams</a><a href="{stationery.KALAM}/grandfathers-collection">Grandfather’s Collection</a><a href="/shop/about">Our Story</a><a href="/shop/account">Your account &amp; orders</a><a href="/shop/wishlist{saved_query}">Your wishlist</a><a href="/shop/cart{saved_query}">Your cart</a>{member_link}<a href="/shop/privacy">Privacy policy</a><a href="/shop/refunds">Refund policy</a></nav>
   </div>
   <div class="wrap footer-bottom"><span>{BRAND}</span><span>Demo catalogue</span></div>
 </footer></div>

@@ -1,5 +1,6 @@
 """Gupta history, paraphrased from the client supplied Golden Jubilee souvenir."""
 from html import escape
+import json
 
 FILM = 'https://film.sticqr.in/immersive/gupta-brothers'
 ASSETS = '/storefront/history'
@@ -32,7 +33,16 @@ def photo(name, caption, css=''):
 
 
 def page():
-    messages = ''.join('<article class="story-message" data-story-reveal><h3>' + escape(name) + '</h3><p class="story-message-source">' + escape(role) + '</p><blockquote>' + ''.join('<p>' + escape(paragraph) + '</p>' for paragraph in text.split('\n\n')) + '</blockquote></article>' for name,role,text in MESSAGES)
+    portraits = (
+        ('radhakrishnan', 'Dr. S. Radhakrishnan'),
+        ('indira-gandhi', 'Indira Gandhi · greetings conveyed through the Prime Minister’s Secretariat'),
+        ('vijayalakshmi-pandit', 'Mrs. Vijayalakshmi Pandit · message conveyed by her Secretary'),
+        ('v-v-giri', 'V. V. Giri'),
+        ('srinivasa-iyengar', 'Prof. K. R. Srinivasa Iyengar'),
+        ('sanjivayya', 'D. Sanjivayya'),
+        ('tenneti-viswanadham', 'Tenneti Viswanadham'),
+    )
+    messages = ''.join('<article class="story-message" data-story-reveal><h3>' + escape(name) + '</h3><p class="story-message-source">' + escape(role) + '</p><blockquote>' + ''.join('<p>' + escape(paragraph) + '</p>' for paragraph in text.split('\n\n')) + f'</blockquote><figure class="story-message-portrait"><img src="{ASSETS}/portraits/{portrait}.webp" alt="{escape(caption)}" width="160" height="190" loading="lazy"><figcaption>{escape(caption)}</figcaption></figure></article>' for (name,role,text),(portrait,caption) in zip(MESSAGES, portraits))
     milestones = (
         ('1916', 'A small beginning', 'Sri V. J. Gupta started a bookshop in Visakhapatnam with a small capital, supported by his brother Sri V. Durgarao of V. R. C. Press.'),
         ('1918', 'A growing circle', 'The retrospective describes taking over Vani Book Depot two years after the opening. It acknowledges the assistance of Sri Kapila Ramiah during the enterprise’s early growth.'),
@@ -42,7 +52,8 @@ def page():
         ('1961', 'Two chapters of the same story', 'Books occupied the ground floor under Sri Gopala Krishna Gupta, B.L.; stationery occupied the first floor under the elder son, Sri Ramam Gupta.'),
         ('1966', 'The Golden Jubilee', 'The souvenir looked back on fifty years of enterprise and thanked the readers, customers and well-wishers who sustained it.'),
     )
-    timeline = ''.join(f'<li data-story-reveal><span>{year}</span><div><h3>{title}</h3><p>{body}</p></div></li>' for year,title,body in milestones)
+    timeline_data = [dict(date=year, title=title, description=body, image=f'{ASSETS}/milestones/{index + 1:02}.svg') for index,(year,title,body) in enumerate(milestones)]
+    timeline = ''.join(f'<li data-story-reveal><div class="heritage-timeline-date"><span>{escape(item["date"])}</span></div><div class="heritage-timeline-chapter"><figure><img src="{item["image"]}" alt="Illustration: {escape(item["title"])}" width="800" height="500" loading="lazy"><figcaption>Milestone illustration</figcaption></figure><div><h3>{escape(item["title"])}</h3><p>{escape(item["description"])}</p></div></div></li>' for item in timeline_data)
     return f'''
 <article class="gupta-story" data-gupta-story>
   <header class="story-hero wrap">
@@ -62,10 +73,10 @@ def page():
     <p>His interests extended beyond the shop. The souvenir remembers him as a parliamentarian, a participant in public life, a writer and a social worker. Its family portraits place that public story alongside a quieter one: the people who carried the enterprise forward.</p>
     <a class="story-text-link" href="#story-family">Meet the generations ↗</a></div>
   </section>
-  <section class="story-timeline wrap story-section" aria-labelledby="timeline-heading">
-    <div data-story-reveal><p class="story-eyebrow">Through the years</p><h2 id="timeline-heading">Small beginnings.<br><em>Lasting chapters.</em></h2><p>Milestones drawn from the Golden Jubilee retrospective, 1916–1966.</p></div>
-    <ol>{timeline}</ol>
-  </section>
+  <div class="wrap story-section" data-story-timeline>
+    <section class="story-timeline-block" aria-labelledby="timeline-heading"><div class="heritage-timeline-intro" data-story-reveal><p class="story-badge story-badge-outline">Through the years · 1916–1966</p><h2 id="timeline-heading">Small beginnings.<br><em>Lasting chapters.</em></h2><p>Milestones drawn from the Golden Jubilee retrospective, illustrated in black and white.</p></div><ol class="heritage-timeline">{timeline}</ol><div class="heritage-timeline-end" aria-hidden="true"></div></section>
+  </div>
+  <script id="story-timeline-data" type="application/json">{json.dumps(timeline_data, ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script>
   <section class="story-reading-room story-section">
     <div class="wrap" data-story-reveal><p class="story-eyebrow">More than a bookshop</p><h2>A meeting place<br><em>for a city’s ideas.</em></h2>
     <div class="story-columns"><p>The shop grew through books, stationery, textbook distribution and a bookbinding workshop. The retrospective describes English and Telugu S.S.L.C. textbook agencies from around 1930 and a branch in Madras to support distribution. It also recalls encouragement for new writers through publishing Telugu dramas, textbooks and reference works.</p>
@@ -76,7 +87,7 @@ def page():
     <div data-story-reveal><p class="story-eyebrow">The family behind the name</p><h2>A legacy<br><em>carried forward.</em></h2><p>The family portraits bring together Sri V. J. Gupta, Srimathi V. Mahalakshmamma and the sons who continued the business. In 1961, the books and stationery sections became separate businesses: Sri Gopala Krishna Gupta managed books, while his elder brother Sri Ramam Gupta managed stationery.</p></div>
     <div class="story-photo-pair">{photo('family-couple', 'Sri V. J. Gupta and Srimathi V. Mahalakshmamma')}{photo('family-sons', 'Sri Gupta with his two sons')}</div>
   </section>
-  <section class="story-reading-room story-section">
+  <section class="story-reading-room story-section story-public-life">
     <div class="wrap"><div data-story-reveal><p class="story-eyebrow">Public life and notable visitors</p><h2>Beyond the shop.<br><em>In service of a community.</em></h2><p>The souvenir’s photographs trace Sri Gupta’s public life alongside the story of the store: his association with national leaders, his parliamentary work, Congress colleagues, literary circles and social service. The captions below follow the family publication.</p></div>
     <div class="story-photo-pair">{photo('with-gandhi', 'Sri Gupta with Mahatmajee, as captioned in the souvenir')}{photo('with-nehru', 'Sri Gupta with Panditjee, as captioned in the souvenir')}{photo('parliament', 'Sri Gupta as a parliamentarian')}{photo('congress-workers', 'Sri Gupta with Congress workers')}{photo('literary-circle', 'Sri Gupta as a writer, Kavitha Samithi')}{photo('social-service', 'Sri Gupta as a social worker')}</div></div>
   </section>
@@ -88,5 +99,5 @@ def page():
     <a href="{FILM}" target="_blank" rel="noopener noreferrer"><img src="{ASSETS}/immersive-artwork.png" alt="Gupta Brothers immersive book artwork supplied by the family" width="2628" height="3033" loading="lazy"></a>
     <div><p class="story-eyebrow">Step inside the story</p><h2>A century remembered.<br><em>A story to experience.</em></h2><p>Discover the Gupta Brothers immersive film on SticQR.</p><a class="button" href="{FILM}" target="_blank" rel="noopener noreferrer">Watch the Gupta Brothers story ↗</a><p class="story-source-note">Opens the immersive experience on SticQR.</p></div>
   </section>
-  <p class="wrap story-source-note">History and photographs drawn from the family-supplied Gupta Brothers Golden Jubilee Souvenir, 1916–1966. Historical messages are reproduced in full with attribution. Photographs are extracted and straightened from the supplied pages; faces and historical details have not been generated or reconstructed.</p>
+  <p class="wrap story-source-note">History and archival photographs drawn from the family-supplied Gupta Brothers Golden Jubilee Souvenir, 1916–1966. Historical messages are reproduced in full with attribution. Timeline scenes are illustrations, not documentary photographs. Archival photographs receive a monochrome contrast treatment; faces and historical details are not reconstructed. Portrait sources and credits are listed <a href="{ASSETS}/portrait-credits.txt">here</a>.</p>
 </article>'''

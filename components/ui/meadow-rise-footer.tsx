@@ -11,13 +11,6 @@ const ridges = [
   ["#c09b51", "#b48b44", "M0 389C202 340 365 357 533 398S752 417 908 378S1080 349 1200 379"],
 ]
 
-const categories = [
-  ["Paints & Mediums", "paints"], ["Brushes & Painting Tools", "brushes"],
-  ["Canvas", "canvas"], ["Easels", "easels"],
-  ["Drawing & Illustration", "drawing"], ["Papers & Pads", "papers"],
-  ["Accessories", "accessories"], ["Brands", "brands"],
-]
-
 export default function MeadowRiseFooter({ demoCheckout, department, store }: {
   demoCheckout: boolean
   department: string
@@ -26,10 +19,10 @@ export default function MeadowRiseFooter({ demoCheckout, department, store }: {
   const id = useId()
   const savedQuery = department === "art" ? "" : "?department=" + encodeURIComponent(department)
   const columns = [
-    { title: "Paint & make", links: categories.slice(0, 4).map(([name, slug]) => [name, "/shop/category/" + slug]) },
-    { title: "Draw & design", links: categories.slice(4).map(([name, slug]) => [name, "/shop/category/" + slug]) },
-    { title: "The store", links: [["Art catalogue", "/shop/catalogue"], ["Stationery", "/shop/stationery"], ["Kalam", "/shop/kalam"], ["Your account", "/shop/account"],
-      ["Wishlist", "/shop/wishlist" + savedQuery], ["Cart", "/shop/cart" + savedQuery], ["Our Story", "/shop/about"],
+    { title: "Explore our stores", links: [["Art Store", "/shop"], ["All art materials", "/shop/catalogue"], ["Stationery", "/shop/stationery"], ["All stationery", "/shop/stationery/catalogue"], ["Kalam studio", "/shop/kalam"]] },
+    { title: "Collections & heritage", links: [["Premium Kalams", "/shop/kalam/premium-pens"], ["Grandfather’s Collection", "/shop/kalam/grandfathers-collection"], ["Our Story", "/shop/about"], ["Watch our story", "https://film.sticqr.in/immersive/gupta-brothers"]] },
+    { title: "Your Gupta", links: [["Your account & orders", "/shop/account"],
+      ["Your wishlist", "/shop/wishlist" + savedQuery], ["Your cart", "/shop/cart" + savedQuery],
       ...(demoCheckout ? [["Gupta Privilege", "/shop/privilege"]] : [])] },
   ]
   return (
@@ -72,7 +65,7 @@ export default function MeadowRiseFooter({ demoCheckout, department, store }: {
               Follow us on Instagram
             </a>
             <a className="footer-film" href="https://film.sticqr.in/immersive/gupta-brothers" target="_blank" rel="noopener noreferrer">
-              <span className="footer-film-images"><img className="footer-film-art" src="/storefront/history/immersive-artwork.png" alt="Gupta Brothers immersive artwork" width="80" height="100" loading="lazy" /><img src="/storefront/history/immersive-qr.svg" alt="Scan to open the Gupta Brothers immersive film" width="120" height="120" loading="lazy" /></span>
+              <span className="footer-film-images"><img className="footer-film-art" src="/storefront/history/immersive-artwork.png" alt="Original Gupta Brothers illustrated QR artwork" width="2628" height="3033" loading="lazy" /></span>
               <strong>Scan to discover Gupta Brothers</strong><span>Watch our story ↗</span>
             </a>
             {store.name && <address className="footer-location">

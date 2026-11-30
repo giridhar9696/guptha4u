@@ -510,6 +510,24 @@
   .department-header:not(.stationery-header) .global-search { grid-area: 2 / 3; margin: 0; }
   [data-catalogue-preview] .department-header .global-search { margin: 0; }
 }
+/* Keep four departments and the brand lockup inside a phone viewport. */
+@media (max-width: 620px) {
+  .department-header .mast { grid-template-columns: minmax(0, 1fr) auto; }
+  .department-header .wordmark { gap: 6px; margin-left: 40px; min-width: 0; }
+  .department-header .wordmark .gupta-marks { width: 42px; height: 48px; }
+  .department-header .utilities { grid-area: 1 / 2; }
+  .department-header .global-search, .department-header .global-search:focus-within,
+  .department-header:not(.stationery-header) .global-search { grid-area: 3 / 1 / 4 / -1; width: 100%; margin: 0; }
+  .department-header .global-search input { width: 100%; padding-left: 14px; }
+  .site-header.department-header .global-search:not(:focus-within) { width: 100%; }
+  .site-header.department-header .global-search:not(:focus-within) input { width: 100%; padding: 9px 44px 9px 14px; color: var(--color-ink); border-color: var(--color-line); background: var(--color-muted); cursor: text; }
+  .site-header.department-header .global-search:not(:focus-within) input::placeholder { color: var(--color-secondary); }
+  .site-header.department-header .global-search:not(:focus-within) button { pointer-events: auto; }
+  .department-header .global-search:not(:focus-within) input { color: inherit; opacity: 1; }
+  .site-header .stationery-nav { width: 100%; min-width: 0; gap: 10px; justify-content: space-between; }
+  .site-header .stationery-nav a, .site-header .stationery-nav .story-nav-link { font-size: 17px; }
+  .site-header .stationery-nav a[data-department-switch="kalam"] { width: 54px; flex: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .stationery-camera, .stationery-copy, .stationery-objects, .stationery-hero::before,
   .stationery-base-glow,

@@ -1,0 +1,7 @@
+# Timeline component integration
+
+This project already uses React, TypeScript and the `@/*` path alias. Shared UI components live in `/components/ui`; storefront styles live in `/public/storefront`. The supplied timeline wrapper is adapted in `components/ui/timeline-01.tsx`, with the missing utility implemented in `components/ui/timeline-01-utils/timeline.tsx`. The badge uses the requested `class-variance-authority` dependency.
+
+The application is a Python-rendered storefront with React islands and esbuild, not a Next.js/shadcn application. It does not currently use Tailwind. The timeline uses scoped CSS in `public/storefront/story.css` so existing storefront styles and deployment remain intact. Its server-rendered fallback preserves all seven milestones without JavaScript.
+
+For future Tailwind components, install `tailwindcss @tailwindcss/cli`, create an input stylesheet with `@import "tailwindcss";` and `@source "../../components";`, then compile it with `npx @tailwindcss/cli -i ./styles/tailwind.css -o ./public/storefront/tailwind.css --minify` and link that output from the layout. Review Tailwind preflight against existing CSS before enabling it. If migrating to a full shadcn-supported application, initialize the chosen framework with `npx shadcn@latest init`, set the components alias to `@/components`, UI to `@/components/ui`, and utilities to `@/lib/utils`. Keeping shared primitives in `/components/ui` makes imports and future shadcn additions predictable. No framework migration is needed for this timeline.

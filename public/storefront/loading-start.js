@@ -17,5 +17,5 @@
   loader.hidden = false;
   setTimeout(() => {
     if (loader.dataset.loadingMode === 'opening') loader.hidden = true;
-  }, 5200);
+  }, 10000);
 })();
