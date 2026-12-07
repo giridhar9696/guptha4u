@@ -398,7 +398,7 @@ def layout(title, description, path, content, origin, notice='', noindex=False, 
     <img class="gupta-anniversary" src="/storefront/gupta-centenary.svg" alt="Gupta Brothers celebrating 100 years, 1916–2016" width="280" height="162">
     <p>A century of inspiring your next creation.</p>
     <p>Art materials and stationery for your workbench.</p>
-    <a class="footer-film" href="https://film.sticqr.in/immersive/gupta-brothers" target="_blank" rel="noopener noreferrer"><span class="footer-film-images"><img class="footer-film-art" src="/storefront/history/immersive-artwork.png" alt="Original Gupta Brothers illustrated QR artwork" width="2628" height="3033" loading="lazy"></span><strong>Scan to discover Gupta Brothers</strong><span>Watch our story ↗</span></a>
+    <a class="footer-film" href="https://film.sticqr.in/immersive/gupta-brothers" target="_blank" rel="noopener noreferrer"><span class="footer-film-images"><img class="footer-film-art" src="/storefront/history/immersive-qr.svg" alt="Scan the QR code to watch the Gupta Brothers immersive story" width="328" height="328" loading="lazy"></span><strong>Scan to discover Gupta Brothers</strong><span>Watch our story ↗</span></a>
     <a class="footer-instagram" href="https://www.instagram.com/gupta_artstore/"><img src="/storefront/instagram.svg" alt="" width="20" height="20">Follow us on Instagram</a>
     <address class="footer-location">
       <strong>G S 1916 · Gupta’s Art Store</strong>
