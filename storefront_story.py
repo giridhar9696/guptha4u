@@ -96,7 +96,7 @@ def page():
     <div class="story-messages">{messages}</div>
   </section>
   <section class="story-film wrap story-section" data-story-reveal>
-    <a href="{FILM}" target="_blank" rel="noopener noreferrer"><img src="{ASSETS}/immersive-artwork.png" alt="Gupta Brothers immersive book artwork supplied by the family" width="2628" height="3033" loading="lazy"></a>
+    <a href="{FILM}" target="_blank" rel="noopener noreferrer"><img src="{ASSETS}/immersive-qr.svg" alt="Scan the QR code to watch the Gupta Brothers immersive story" width="328" height="328" loading="lazy"></a>
     <div><p class="story-eyebrow">Step inside the story</p><h2>A century remembered.<br><em>A story to experience.</em></h2><p>Discover the Gupta Brothers immersive film on SticQR.</p><a class="button" href="{FILM}" target="_blank" rel="noopener noreferrer">Watch the Gupta Brothers story ↗</a><p class="story-source-note">Opens the immersive experience on SticQR.</p></div>
   </section>
   <p class="wrap story-source-note">History and archival photographs drawn from the family-supplied Gupta Brothers Golden Jubilee Souvenir, 1916–1966. Historical messages are reproduced in full with attribution. Timeline scenes are illustrations, not documentary photographs. Archival photographs receive a monochrome contrast treatment; faces and historical details are not reconstructed. Portrait sources and credits are listed <a href="{ASSETS}/portrait-credits.txt">here</a>.</p>
