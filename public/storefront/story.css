@@ -29,7 +29,7 @@
 .story-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .story-source-note { font-size: 12px; color: #6c6153; margin-top: 26px; }
 .story-film { border-top: 1px solid #d9cdb9; display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; align-items: center; }
-.story-film img { display: block; width: min(100%, 320px); height: auto; }
+.story-film img { display: block; width: min(100%, 280px); height: auto; aspect-ratio: 1; background: #fff; border-radius: 12px; }
 .story-film .button { background: #61451e; color: #fffaf0; }
 .footer-film { display: grid; gap: 9px; justify-items: center; width: min(100%, 280px); padding: 14px; margin-top: 20px; border-radius: 8px; background: #fff; color: #30291f; text-align: center; text-decoration: none; }
 .footer-film-images { display: flex; align-items: center; gap: 12px; }
@@ -89,7 +89,7 @@
 .mrf-brand>.wordmark img.wordmark-logo { padding: 0; border-radius: 0; }
 .footer-film { width: min(100%, 280px); padding: 20px; }
 .footer-film-images { width: 100%; justify-content: center; }
-.footer-film img.footer-film-art { width: 200px; height: auto; max-width: 100%; filter: grayscale(1) contrast(1.55) brightness(1.08); }
+.footer-film img.footer-film-art { display: block; width: 200px; height: auto; aspect-ratio: 1; max-width: 100%; filter: none; }
 @media(max-width: 850px) { .heritage-timeline-chapter { grid-template-columns: 1fr; gap: 22px; padding: 26px; } }
 @media(max-width: 1000px) { .story-public-life .story-photo-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media(max-width: 620px) { .gupta-story { --story-body: 16px; } .gupta-story h1 { font-size: var(--story-display); } .heritage-timeline>li { grid-template-columns: 76px minmax(0, 1fr); } .heritage-timeline-date { padding: 30px 8px; } .heritage-timeline-date::after { top: 37px; } .heritage-timeline-date span { font-size: 21px; } .heritage-timeline-chapter { padding: 24px 16px; } .heritage-timeline-chapter h3 { font-size: 26px; } .story-message-portrait img { width: 84px; height: 100px; } .story-public-life .story-photo-pair { grid-template-columns: 1fr; } }
