@@ -65,7 +65,7 @@ export default function MeadowRiseFooter({ demoCheckout, department, store }: {
               Follow us on Instagram
             </a>
             <a className="footer-film" href="https://film.sticqr.in/immersive/gupta-brothers" target="_blank" rel="noopener noreferrer">
-              <span className="footer-film-images"><img className="footer-film-art" src="/storefront/history/immersive-artwork.png" alt="Original Gupta Brothers illustrated QR artwork" width="2628" height="3033" loading="lazy" /></span>
+              <span className="footer-film-images"><img className="footer-film-qr" src="/storefront/history/immersive-qr.svg" alt="QR code to watch the Gupta Brothers story" width="156" height="156" loading="lazy" /></span>
               <strong>Scan to discover Gupta Brothers</strong><span>Watch our story ↗</span>
             </a>
             {store.name && <address className="footer-location">
