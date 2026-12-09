@@ -17,6 +17,9 @@
 .story-founder, .story-timeline { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(30px, 7vw, 110px); align-items: center; }
 .story-founder figure { margin: 0; max-width: 450px; }
 .story-founder img { width: 100%; height: auto; display: block; }
+.story-founder-portrait { overflow: hidden; }
+.story-founder-copy { max-width: 72ch; }
+.story-founder-copy p:not(.story-eyebrow) { margin: 0 0 18px; }
 .story-founder p:not(.story-eyebrow), .story-columns p { line-height: 1.85; }
 .story-timeline { align-items: start; border-top: 1px solid #d9cdb9; }
 .story-timeline ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid #bd9a5d; }
@@ -30,6 +33,7 @@
 .story-source-note { font-size: 12px; color: #6c6153; margin-top: 26px; }
 .story-film { border-top: 1px solid #d9cdb9; display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; align-items: center; }
 .story-film img { display: block; width: min(100%, 280px); height: auto; aspect-ratio: 1; background: #fff; border-radius: 12px; }
+.story-film img.story-qr { width: min(100%, 280px); aspect-ratio: 1; padding: 10px; border: 1px solid #e0d5c4; background: #fff; filter: none; object-fit: contain; }
 .story-film .button { background: #61451e; color: #fffaf0; }
 .footer-film { display: grid; gap: 9px; justify-items: center; width: min(100%, 280px); padding: 14px; margin-top: 20px; border-radius: 8px; background: #fff; color: #30291f; text-align: center; text-decoration: none; }
 .footer-film-images { display: flex; align-items: center; gap: 12px; }

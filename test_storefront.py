@@ -121,7 +121,9 @@ def run(port, server, storefront, root, run_browser):
     assert our_story.count('class="story-message-portrait"') == 7
     assert 'data-story-timeline' in our_story and 'Milestone illustration' in our_story
     assert 'loader-logo-finish' not in our_story and 'viewBox="0 0 600 725"' in our_story
-    assert 'immersive-qr.svg' not in our_story
+    assert our_story.count('immersive-qr.svg') >= 2
+    assert '"date": "2016"' in our_story
+    assert all(f'"date": "{year}"' not in our_story for year in ('1918', '1930', '1941', '1957–1960', '1961'))
     assert '1961' in our_story and 'data-archive-dialog' not in our_story
     assert '/history/page-' not in our_story and 'film.sticqr.in/immersive/gupta-brothers' in our_story
     status, _, photo = storefront.storefront_response('/storefront/history/shop-original.webp', '', unexpected_inventory, base)

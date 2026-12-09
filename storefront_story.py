@@ -45,14 +45,11 @@ def page():
     messages = ''.join('<article class="story-message" data-story-reveal><h3>' + escape(name) + '</h3><p class="story-message-source">' + escape(role) + '</p><blockquote>' + ''.join('<p>' + escape(paragraph) + '</p>' for paragraph in text.split('\n\n')) + f'</blockquote><figure class="story-message-portrait"><img src="{ASSETS}/portraits/{portrait}.webp" alt="{escape(caption)}" width="160" height="190" loading="lazy"><figcaption>{escape(caption)}</figcaption></figure></article>' for (name,role,text),(portrait,caption) in zip(MESSAGES, portraits))
     milestones = (
         ('1916', 'A small beginning', 'Sri V. J. Gupta started a bookshop in Visakhapatnam with a small capital, supported by his brother Sri V. Durgarao of V. R. C. Press.'),
-        ('1918', 'A growing circle', 'The retrospective describes taking over Vani Book Depot two years after the opening. It acknowledges the assistance of Sri Kapila Ramiah during the enterprise’s early growth.'),
-        ('1930', 'Making books last', 'A bookbinding section brought full-leather and marble binding to the town. Machinery and workmen came from Madras, and the workshop was named Vizia Binding Works.'),
-        ('1941', 'Resilience through wartime', 'The Second World War prompted a move to Vizianagaram, where the business operated for five years.'),
-        ('1957–1960', 'Room to grow', 'Renovation of the shop building increased its capacity, including the construction of an upstairs floor.'),
-        ('1961', 'Two chapters of the same story', 'Books occupied the ground floor under Sri Gopala Krishna Gupta, B.L.; stationery occupied the first floor under the elder son, Sri Ramam Gupta.'),
         ('1966', 'The Golden Jubilee', 'The souvenir looked back on fifty years of enterprise and thanked the readers, customers and well-wishers who sustained it.'),
+        ('2016', 'A century of Gupta Brothers', 'One hundred years after the bookshop opened, the Gupta name continued through the family’s books, stationery and art stores.'),
     )
-    timeline_data = [dict(date=year, title=title, description=body, image=f'{ASSETS}/milestones/{index + 1:02}.svg') for index,(year,title,body) in enumerate(milestones)]
+    timeline_images = ('01.svg', '07.svg', '08.svg')
+    timeline_data = [dict(date=year, title=title, description=body, image=f'{ASSETS}/milestones/{timeline_images[index]}') for index,(year,title,body) in enumerate(milestones)]
     timeline = ''.join(f'<li data-story-reveal><div class="heritage-timeline-date"><span>{escape(item["date"])}</span></div><div class="heritage-timeline-chapter"><figure><img src="{item["image"]}" alt="Illustration: {escape(item["title"])}" width="800" height="500" loading="lazy"><figcaption>Milestone illustration</figcaption></figure><div><h3>{escape(item["title"])}</h3><p>{escape(item["description"])}</p></div></div></li>' for item in timeline_data)
     return f'''
 <article class="gupta-story" data-gupta-story>
@@ -67,10 +64,11 @@ def page():
     <figcaption>The original Gupta Brothers shop, as pictured in the Golden Jubilee souvenir.</figcaption>
   </figure>
   <section class="story-founder wrap story-section" id="story-beginnings">
-    <figure data-story-reveal><img src="/storefront/kalam/sri-v-j-gupta.png" alt="Sri V. J Gupta, Ex-M.P, 1889–1963" width="527" height="655" loading="lazy"><figcaption>Sri V. J Gupta, Ex-M.P · 1889–1963</figcaption></figure>
-    <div data-story-reveal><p class="story-eyebrow">The founder</p><h2>Sri Vinnakota<br><em>Jagannatha Gupta</em></h2>
-    <p>In 1916, Sri V. J. Gupta established Gupta Brothers in Visakhapatnam. The family’s retrospective recalls a modest bookshop started with determination and the moral and material support of his brother, Sri V. Durgarao.</p>
-    <p>His interests extended beyond the shop. The souvenir remembers him as a parliamentarian, a participant in public life, a writer and a social worker. Its family portraits place that public story alongside a quieter one: the people who carried the enterprise forward.</p>
+    <figure class="story-founder-portrait"><img src="/storefront/kalam/sri-v-j-gupta.png" alt="Sri V. J Gupta, Ex-M.P, 1889–1963" width="527" height="655" loading="lazy"><figcaption>Sri V. J Gupta, Ex-M.P · 1889–1963</figcaption></figure>
+    <div class="story-founder-copy"><p class="story-eyebrow">The founder · 1889–1963</p><h2>Sri Vinnakota<br><em>Jagannatha Gupta</em></h2>
+    <p>Sri V. J. Gupta began Gupta Brothers as a small bookshop in Visakhapatnam in 1916. The family’s Golden Jubilee retrospective recalls the modest capital with which he started and the moral and material support of his brother, Sri V. Durgarao of V. R. C. Press. From that beginning, he built a place where readers and students could find books and stationery.</p>
+    <p>The shop became part of the city’s intellectual and public life. In his 1966 remembrance, Tenneti Viswanadham described it as a meeting place for freedom workers, cultured visitors and writers, naming Sri Marepalli Rama Chandra Sastri, Cetti Lakshminarasimham, Ichapurapu Yegnenarayana and Kopparapu Subba Rao among those who came through its doors.</p>
+    <p>Gupta’s work reached well beyond the counter. The family souvenir portrays him as a writer and social worker and records his associations with Congress colleagues and national leaders. Viswanadham remembered him as a fellow political sufferer and a member of the Constituent Assembly; other Golden Jubilee messages recall his legislative service. After his death in 1963, his family carried the business forward.</p>
     <a class="story-text-link" href="#story-family">Meet the generations ↗</a></div>
   </section>
   <div class="wrap story-section" data-story-timeline>
@@ -96,7 +94,7 @@ def page():
     <div class="story-messages">{messages}</div>
   </section>
   <section class="story-film wrap story-section" data-story-reveal>
-    <a href="{FILM}" target="_blank" rel="noopener noreferrer"><img src="{ASSETS}/immersive-qr.svg" alt="Scan the QR code to watch the Gupta Brothers immersive story" width="328" height="328" loading="lazy"></a>
+    <a href="{FILM}" target="_blank" rel="noopener noreferrer"><img class="story-qr" src="{ASSETS}/immersive-qr.svg" alt="Scan the QR code to watch the Gupta Brothers immersive story" width="328" height="328" loading="lazy"></a>
     <div><p class="story-eyebrow">Step inside the story</p><h2>A century remembered.<br><em>A story to experience.</em></h2><p>Discover the Gupta Brothers immersive film on SticQR.</p><a class="button" href="{FILM}" target="_blank" rel="noopener noreferrer">Watch the Gupta Brothers story ↗</a><p class="story-source-note">Opens the immersive experience on SticQR.</p></div>
   </section>
   <p class="wrap story-source-note">History and archival photographs drawn from the family-supplied Gupta Brothers Golden Jubilee Souvenir, 1916–1966. Historical messages are reproduced in full with attribution. Timeline scenes are illustrations, not documentary photographs. Archival photographs receive a monochrome contrast treatment; faces and historical details are not reconstructed. Portrait sources and credits are listed <a href="{ASSETS}/portrait-credits.txt">here</a>.</p>
